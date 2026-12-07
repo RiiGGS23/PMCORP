@@ -204,10 +204,12 @@ export default function HomePage() {
             </div>
             <div className="relative mt-8 aspect-[3/4] w-1/2 overflow-hidden rounded-xl shadow-lg">
               <Image
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Doctor%20with%20elderly%20male.png-yIKvdhQAleua8etVQDeqtgaE6tUqQy.jpeg"
-                alt={t("Dr. Paredes with a patient", "El Dr. Paredes con un paciente")}
+                src="/images/dr-paredes-exam-room-600.webp"
+                alt={t("Dr. Paredes in the exam room", "El Dr. Paredes en el consultorio")}
                 fill
+                sizes="(min-width: 768px) 25vw, 50vw"
                 className="object-cover"
+                style={{ objectPosition: "64% center" }}
               />
             </div>
           </div>
@@ -217,8 +219,8 @@ export default function HomePage() {
             </h2>
             <p className="leading-relaxed text-muted-foreground">
               {t(
-                "Gustavo Paredes, M.D., is a family medicine physician with additional fellowship training in geriatrics. He values getting to know his patients, helping them understand their health, and caring for them with the kindness and respect he would want for his own family.",
-                "El Dr. Gustavo Paredes es médico de medicina familiar con formación adicional en geriatría, el cuidado de la salud de los adultos mayores. Para él, es fundamental conocer a sus pacientes, ayudarles a comprender su salud y brindarles la amabilidad y el respeto que desearía para su propia familia."
+                "Gustavo Paredes, M.D., is a family medicine physician with additional fellowship training in Geriatrics. He values getting to know his patients, helping them understand their health, and caring for them with the kindness and respect he would want for his own family.",
+                "El Dr. Gustavo Paredes es médico de medicina familiar con formación adicional en Geriatría, el cuidado de la salud de los adultos mayores. Para él, es fundamental conocer a sus pacientes, ayudarles a comprender su salud y brindarles la amabilidad y el respeto que desearía para su propia familia."
               )}
             </p>
           </div>

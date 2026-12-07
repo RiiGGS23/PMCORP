@@ -1,56 +1,53 @@
 "use client"
 
-import { Phone, CheckCircle2, ExternalLink, Instagram, FileText } from "lucide-react"
+import type { ReactNode } from "react"
+import { Phone, CheckCircle2, ExternalLink, Instagram, Facebook, FileText, Download, Video } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 import { SITE, DOHC } from "@/lib/site"
 import { Button } from "@/components/ui/button"
 import { ReviewPlaceholder } from "@/components/review-placeholder"
+import { SectionImage } from "@/components/section-image"
 
 // Copy from Diana's draft: Patient Resources EN (webpage2 p.3) / Recursos para pacientes ES
-// (webpage1 p.7). Her markup: "Forms and Health Education" -> "Additional Resources" (ES
-// "recursos adicionales"), link forms and DOHC resources, and "Call me for wording here" on
-// Prescription Refills / Test Results. Nothing below links to a file or URL we don't have.
-const additionalResources = [
-  {
-    en: "New-patient forms",
-    es: "Formularios para nuevos pacientes",
-    pendingEn: "form file or link not supplied yet",
-    pendingEs: "aún no se ha recibido el archivo o enlace del formulario",
-  },
-  {
-    en: "Records request forms",
-    es: "Formularios para solicitar registros médicos",
-    pendingEn: "form file or link not supplied yet",
-    pendingEs: "aún no se ha recibido el archivo o enlace del formulario",
-  },
-  {
-    en: "Health education (DOHC)",
-    es: "Información educativa (DOHC)",
-    pendingEn: "exact DOHC link pending from Diana",
-    pendingEs: "enlace exacto de DOHC pendiente de Diana",
-  },
-  {
-    en: "DOHC patient resources page",
-    es: "Página de recursos para pacientes de DOHC",
-    pendingEn: "exact DOHC link pending from Diana",
-    pendingEs: "enlace exacto de DOHC pendiente de Diana",
-  },
-  {
-    en: "Educational videos featuring Dr. Paredes",
-    es: "Videos educativos con el Dr. Paredes",
-    pendingEn: "video links not supplied yet",
-    pendingEs: "aún no se han recibido los enlaces de los videos",
-  },
-  {
-    en: "Health-plan classes and community resources",
-    es: "Clases del plan de salud y recursos comunitarios",
-    pendingEn: "approved links not supplied yet",
-    pendingEs: "aún no se han recibido los enlaces aprobados",
-  },
+// (webpage1 p.7), plus her Dec 7 2026 email: New Patient Forms download line (her 4 blank
+// PDFs, checked blank before publishing), "take" -> "taking", new Prescription Refills text,
+// Records Request Forms removed, Additional Resources renamed with her DOHC links, Facebook in
+// Stay Connected, podcast videos in a Media section, stock images staggered left/right.
+// Spanish for her new English text is our translation and needs Diana's proofread.
+
+const FORMS = [
+  { href: "/forms/pmc-intake-forms-english.pdf", en: "New patient intake forms (English)", es: "Formularios de admisión para nuevos pacientes (inglés)" },
+  { href: "/forms/pmc-patient-health-questionnaire-english.pdf", en: "Patient registration and health questionnaire (English)", es: "Registro y cuestionario de salud del paciente (inglés)" },
+  { href: "/forms/pmc-intake-forms-spanish.pdf", en: "New patient intake forms (Spanish)", es: "Formularios de admisión para nuevos pacientes (español)" },
+  { href: "/forms/pmc-patient-health-questionnaire-spanish.pdf", en: "Patient registration and health questionnaire (Spanish)", es: "Registro y cuestionario de salud del paciente (español)" },
 ]
+
+type Resource = { en: string; es: string; href?: string; external?: boolean; pendingEn?: string; pendingEs?: string }
+const additionalResources: Resource[] = [
+  { en: "New Patient Forms", es: "Formularios para nuevos pacientes", href: "#new-patient-forms" },
+  { en: "Health Plan Classes & Events", es: "Clases y eventos del plan de salud", href: "https://www.mydohc.com/classes-events/", external: true },
+  { en: "DOHC Patient Resources", es: "Recursos para pacientes de DOHC", href: "https://www.mydohc.com/patient-resources/", external: true },
+  {
+    en: "Educational Flyers",
+    es: "Folletos educativos",
+    pendingEn: "flyer images coming from Diana",
+    pendingEs: "Diana enviará las imágenes de los folletos",
+  },
+  { en: "Desert Oasis Healthcare (DOHC) main page", es: "Página principal de Desert Oasis Healthcare (DOHC)", href: "https://www.mydohc.com/", external: true },
+]
+
+function Block({ image, reverse = false, children, id }: { image: ReactNode; reverse?: boolean; children: ReactNode; id?: string }) {
+  return (
+    <div id={id} className={`mt-12 flex scroll-mt-24 flex-col gap-8 first:mt-0 md:items-start ${reverse ? "md:flex-row-reverse" : "md:flex-row"}`}>
+      <div className="w-full md:w-5/12">{image}</div>
+      <div className="flex-1">{children}</div>
+    </div>
+  )
+}
 
 export default function ResourcesPage() {
   const { t } = useLanguage()
+  const h2 = "text-2xl font-bold text-brand-navy md:text-3xl"
 
   return (
     <div className="flex flex-col">
@@ -72,129 +69,270 @@ export default function ResourcesPage() {
       </section>
 
       <section className="bg-background">
-        <div className="mx-auto max-w-4xl px-4 py-14 md:py-16">
-          <h2 className="text-2xl font-bold text-brand-navy md:text-3xl">
-            {t("Preparing for Your First Visit", "Cómo prepararse para su primera visita")}
-          </h2>
-          <p className="mt-4 text-muted-foreground">{t("Please bring:", "Por favor, traiga:")}</p>
-          <ul className="mt-3 flex flex-col gap-3">
-            {[
-              { en: "Your photo identification and current insurance card.", es: "Su identificación con fotografía y tarjeta de seguro vigente." },
-              { en: "A current list of medications, including vitamins and supplements.", es: "Una lista actualizada de sus medicamentos, incluyendo vitaminas y suplementos." },
-              { en: "Your medication bottles if you are unsure what you take.", es: "Los envases de sus medicamentos si no está seguro de cuáles toma." },
-              {
-                en: "Any relevant medical records or information about recent hospital, emergency room, or specialist visits.",
-                es: "Registros médicos relevantes o información sobre visitas recientes al hospital, a la sala de emergencias o con especialistas.",
-              },
-              { en: "A list of questions or concerns you would like to discuss.", es: "Una lista de las preguntas o inquietudes que desea conversar con el médico." },
-            ].map((item) => (
-              <li key={item.en} className="flex items-start gap-3">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-teal" aria-hidden="true" />
-                <span className="text-foreground">{t(item.en, item.es)}</span>
-              </li>
-            ))}
-          </ul>
+        <div className="mx-auto max-w-6xl px-4 py-14 md:py-16">
+          {/* Preparing for your visit: image right */}
+          <Block
+            reverse
+            image={
+              <SectionImage
+                src="/images/stock/istock-comp-1761462253.webp"
+                alt={t("A health worker reviewing paperwork with an older couple", "Una trabajadora de salud revisando documentos con una pareja mayor")}
+                stockComp
+              />
+            }
+          >
+            <h2 className={h2}>{t("Preparing for Your First Visit", "Cómo prepararse para su primera visita")}</h2>
+            <p className="mt-4 text-muted-foreground">{t("Please bring:", "Por favor, traiga:")}</p>
+            <ul className="mt-3 flex flex-col gap-3">
+              {[
+                { en: "Your photo identification and current insurance card.", es: "Su identificación con fotografía y tarjeta de seguro vigente." },
+                { en: "A current list of medications, including vitamins and supplements.", es: "Una lista actualizada de sus medicamentos, incluyendo vitaminas y suplementos." },
+                {
+                  en: "Your medication bottles if you are unsure what medication you are taking.",
+                  es: "Los envases de sus medicamentos si no está seguro de qué medicamentos está tomando.",
+                },
+                {
+                  en: "Any relevant medical records or information about recent hospital, emergency room, or specialist visits.",
+                  es: "Registros médicos relevantes o información sobre visitas recientes al hospital, a la sala de emergencias o con especialistas.",
+                },
+                { en: "A list of questions or concerns you would like to discuss.", es: "Una lista de las preguntas o inquietudes que desea conversar con el médico." },
+                {
+                  en: "Completed New Patient Forms if possible. Feel free to download them here:",
+                  es: "Los formularios para nuevos pacientes ya completados, si es posible. Puede descargarlos aquí:",
+                },
+              ].map((item) => (
+                <li key={item.en} className="flex items-start gap-3">
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-teal" aria-hidden="true" />
+                  <span className="text-foreground">{t(item.en, item.es)}</span>
+                </li>
+              ))}
+            </ul>
+            <ul id="new-patient-forms" className="mt-4 grid scroll-mt-24 gap-2 sm:grid-cols-2" aria-label={t("New patient forms (PDF)", "Formularios para nuevos pacientes (PDF)")}>
+              {FORMS.map((f) => (
+                <li key={f.href}>
+                  <a
+                    href={f.href}
+                    download
+                    className="flex min-h-11 items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm font-semibold text-brand-navy hover:border-brand-teal hover:text-brand-teal"
+                  >
+                    <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{t(f.en, f.es)} <span className="font-normal text-muted-foreground">(PDF)</span></span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Block>
 
-          <h2 className="mt-10 text-2xl font-bold text-brand-navy md:text-3xl">{t("Prescription Refills", "Renovación de recetas")}</h2>
-          <p className="mt-4 leading-relaxed text-muted-foreground">
-            {t(
-              "Please contact our office before you run out of medication. Have the medication name, dose, and pharmacy information available. Our team will review your request and let you know whether a follow-up visit or additional information is needed.",
-              "Comuníquese con nuestra oficina antes de que se le termine su medicamento. Tenga a la mano el nombre del medicamento, la dosis y la información de su farmacia. Nuestro equipo revisará su solicitud y le informará si necesita una consulta de seguimiento o información adicional."
-            )}
-          </p>
+          {/* Prescription refills: image left */}
+          <Block
+            image={
+              <SectionImage
+                src="/images/stock/istock-comp-1183986151.webp"
+                alt={t("A doctor handing a prescription bottle to a patient", "Un médico entregando un frasco de medicamento a un paciente")}
+                stockComp
+              />
+            }
+          >
+            <h2 className={h2}>{t("Prescription Refills", "Renovación de recetas")}</h2>
+            <div className="mt-4 flex flex-col gap-4 leading-relaxed text-muted-foreground">
+              <p>
+                {t(
+                  "Please call our nurse line before you run out of medication. You can speak with a medical assistant or select the prescription refill option to leave a voicemail.",
+                  "Llame a nuestra línea de enfermería antes de que se le termine su medicamento. Puede hablar con un asistente médico o seleccionar la opción de renovación de recetas para dejar un mensaje de voz."
+                )}
+              </p>
+              <p>
+                {t(
+                  "When speaking with our team or leaving a message, please provide your name, date of birth, callback number, medication name and dose, and the name and location of your pharmacy.",
+                  "Al hablar con nuestro equipo o dejar un mensaje, indique su nombre, fecha de nacimiento, número para devolverle la llamada, nombre y dosis del medicamento, y el nombre y la ubicación de su farmacia."
+                )}
+              </p>
+              <p>
+                {t(
+                  "Our team will review and process your request. We’ll contact you if we need more information or if you need a follow-up visit before your medication can be refilled.",
+                  "Nuestro equipo revisará y procesará su solicitud. Nos comunicaremos con usted si necesitamos más información o si necesita una consulta de seguimiento antes de poder renovar su medicamento."
+                )}
+              </p>
+            </div>
+          </Block>
 
-          <h2 className="mt-10 text-2xl font-bold text-brand-navy md:text-3xl">
-            {t("Test Results and Referrals", "Resultados y referencias a especialistas")}
-          </h2>
-          <p className="mt-4 leading-relaxed text-muted-foreground">
-            {t(
-              "If you have questions about a test result or pending referral, call our office. Please let us know when and where the test was completed or which specialist you were referred to so we can assist you.",
-              "Si tiene preguntas sobre un resultado o una referencia pendiente, llame a nuestra oficina. Indíquenos cuándo y dónde se realizó el estudio o a qué especialista fue referido para que podamos ayudarle."
-            )}
-          </p>
-          <ReviewPlaceholder
-            className="mt-4"
-            en="Prescription Refills and Test Results wording is draft text. Diana asked to give the final wording by phone (“Call me for wording here”)."
-            es="El texto de Renovación de recetas y Resultados es un borrador. Diana pidió dar el texto final por teléfono."
-          />
-
-          <h2 id="additional-resources" className="mt-10 scroll-mt-24 text-2xl font-bold text-brand-navy md:text-3xl">
-            {t("Additional Resources", "Recursos adicionales")}
-          </h2>
-          <ul className="mt-4 flex flex-col gap-3">
-            {additionalResources.map((r) => (
-              <li key={r.en} className="flex flex-col gap-1 rounded-lg border border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
-                <span className="flex items-center gap-2 font-semibold text-brand-navy">
-                  <FileText className="h-4 w-4 shrink-0 text-brand-teal" aria-hidden="true" />
-                  {t(r.en, r.es)}
-                </span>
-                <span data-review-placeholder="true" className="text-xs font-semibold text-amber-800">
-                  {t("Pending: ", "Pendiente: ")}
-                  {t(r.pendingEn, r.pendingEs)}
-                </span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-6 rounded-lg border border-border bg-secondary p-5">
-            <h3 className="font-bold text-brand-navy">{t("Desert Oasis Healthcare (DOHC) contact information", "Información de contacto de Desert Oasis Healthcare (DOHC)")}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          {/* Test results: image right */}
+          <Block
+            reverse
+            image={
+              <SectionImage
+                src="/images/stock/istock-comp-2207015501.webp"
+                alt={t("A physician talking with an older woman", "Una médica conversando con una señora mayor")}
+                stockComp
+              />
+            }
+          >
+            <h2 className={h2}>{t("Test Results and Referrals", "Resultados y referencias a especialistas")}</h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">
               {t(
-                "These are DOHC phone lines, not Paredes Medical Corporation's office line.",
-                "Estas son líneas telefónicas de DOHC, no la línea de la oficina de Paredes Medical Corporation."
+                "If you have questions about a test result or pending referral, call our office. Please let us know when and where the test was completed or which specialist you were referred to so we can assist you.",
+                "Si tiene preguntas sobre un resultado o una referencia pendiente, llame a nuestra oficina. Indíquenos cuándo y dónde se realizó el estudio o a qué especialista fue referido para que podamos ayudarle."
               )}
             </p>
-            <ul className="mt-3 flex flex-col gap-1 text-sm">
-              <li>
-                {t("DOHC 24/7 Patient Helpline: ", "Línea de ayuda para pacientes de DOHC, 24/7: ")}
-                <a href={DOHC.helplineHref} className="inline-flex min-h-11 items-center font-bold text-brand-navy underline underline-offset-4">
-                  {DOHC.helplineDisplay}
-                </a>
-              </li>
-              <li>
-                {t("DOHC main line (Call Us First), for DOHC Immediate Care hours or locations: ", "Línea principal de DOHC (Call Us First), para horarios o ubicaciones de atención inmediata de DOHC: ")}
-                <a href={DOHC.mainLineHref} className="inline-flex min-h-11 items-center font-bold text-brand-navy underline underline-offset-4">
-                  {DOHC.mainLineDisplay}
-                </a>
-              </li>
-            </ul>
-            <a
-              href={DOHC.contactUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-navy underline underline-offset-4 hover:text-brand-teal"
-            >
-              {t("DOHC contact page", "Página de contacto de DOHC")}
-              <ExternalLink className="h-4 w-4" aria-hidden="true" />
-            </a>
-          </div>
+            <ReviewPlaceholder
+              className="mt-4"
+              en="Test Results wording is still draft text, waiting for Diana's final wording."
+              es="El texto de Resultados sigue siendo un borrador, en espera del texto final de Diana."
+            />
+          </Block>
 
-          <h2 className="mt-10 text-2xl font-bold text-brand-navy md:text-3xl">{t("Stay Connected", "Manténgase en contacto")}</h2>
-          <p className="mt-4 leading-relaxed text-muted-foreground">
-            {t(
-              "Follow us on Instagram for office news, health education, and community updates.",
-              "Síganos en Instagram para conocer las novedades de nuestra oficina, información de salud y actividades en la comunidad."
-            )}
-          </p>
-          <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Button asChild variant="outline" className="min-h-11 border-brand-navy text-brand-navy hover:bg-brand-navy/5">
-              <a href={SITE.instagram} target="_blank" rel="noopener noreferrer">
-                <Instagram className="mr-2 h-4 w-4" aria-hidden="true" />
-                {SITE.instagramHandle}
+          {/* Additional resources: image left */}
+          <Block
+            id="additional-resources"
+            image={
+              <SectionImage
+                src="/images/holding-hands-800.webp"
+                alt={t("Holding an older adult's hand", "Sosteniendo la mano de un adulto mayor")}
+              />
+            }
+          >
+            <h2 className={h2}>{t("Additional Resources", "Recursos adicionales")}</h2>
+            <ul className="mt-4 flex flex-col gap-3">
+              {additionalResources.map((r) => (
+                <li key={r.en} className="rounded-lg border border-border bg-card p-4">
+                  {r.href ? (
+                    <a
+                      href={r.href}
+                      {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="flex min-h-6 items-center gap-2 font-semibold text-brand-navy underline-offset-4 hover:text-brand-teal hover:underline"
+                    >
+                      <FileText className="h-4 w-4 shrink-0 text-brand-teal" aria-hidden="true" />
+                      {t(r.en, r.es)}
+                      {r.external && (
+                        <>
+                          <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+                          <span className="sr-only">{t("(opens in a new tab)", "(se abre en una pestaña nueva)")}</span>
+                        </>
+                      )}
+                    </a>
+                  ) : (
+                    <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                      <span className="flex items-center gap-2 font-semibold text-brand-navy">
+                        <FileText className="h-4 w-4 shrink-0 text-brand-teal" aria-hidden="true" />
+                        {t(r.en, r.es)}
+                      </span>
+                      <span data-review-placeholder="true" className="text-xs font-semibold text-amber-800">
+                        {t("Pending: ", "Pendiente: ")}
+                        {t(r.pendingEn ?? "", r.pendingEs ?? "")}
+                      </span>
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-6 rounded-lg border border-border bg-secondary p-5">
+              <h3 className="font-bold text-brand-navy">{t("Desert Oasis Healthcare (DOHC) contact information", "Información de contacto de Desert Oasis Healthcare (DOHC)")}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {t(
+                  "These are DOHC phone lines, not Paredes Medical Corporation's office line.",
+                  "Estas son líneas telefónicas de DOHC, no la línea de la oficina de Paredes Medical Corporation."
+                )}
+              </p>
+              <ul className="mt-3 flex flex-col gap-1 text-sm">
+                <li>
+                  {t("DOHC 24/7 Patient Helpline: ", "Línea de ayuda para pacientes de DOHC, 24/7: ")}
+                  <a href={DOHC.helplineHref} className="inline-flex min-h-11 items-center font-bold text-brand-navy underline underline-offset-4">
+                    {DOHC.helplineDisplay}
+                  </a>
+                </li>
+                <li>
+                  {t("DOHC main line (Call Us First), for DOHC Immediate Care hours or locations: ", "Línea principal de DOHC (Call Us First), para horarios o ubicaciones de atención inmediata de DOHC: ")}
+                  <a href={DOHC.mainLineHref} className="inline-flex min-h-11 items-center font-bold text-brand-navy underline underline-offset-4">
+                    {DOHC.mainLineDisplay}
+                  </a>
+                </li>
+              </ul>
+              <a
+                href={DOHC.contactUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-navy underline underline-offset-4 hover:text-brand-teal"
+              >
+                {t("DOHC contact page", "Página de contacto de DOHC")}
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
               </a>
-            </Button>
-          </div>
-          <ReviewPlaceholder
-            className="mt-4"
-            en="Facebook: Diana's draft mentions Facebook, but no verified page URL has been supplied."
-            es="Facebook: el borrador de Diana menciona Facebook, pero no se ha recibido una dirección verificada."
-          />
-          <p className="mt-4 leading-relaxed text-muted-foreground">
-            {t(
-              "For appointments, medication requests, or questions about your care, please call our office. Social media messages are not a channel for medical care.",
-              "Para citas, solicitudes de medicamentos o preguntas sobre su atención, llame a nuestra oficina. Los mensajes en redes sociales no son un medio para recibir atención médica."
-            )}
-          </p>
+            </div>
+          </Block>
+
+          {/* Media: podcast videos (links pending) */}
+          <Block
+            id="media"
+            reverse
+            image={
+              <div
+                data-review-placeholder="true"
+                className="flex aspect-video w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-amber-500/70 bg-amber-50 p-4 text-center text-amber-900"
+              >
+                <Video className="h-8 w-8" aria-hidden="true" />
+                <span className="text-sm font-semibold">{t("Podcast videos", "Videos del podcast")}</span>
+                <span className="text-xs">{t("Pending: video links not received yet", "Pendiente: aún no se han recibido los enlaces de los videos")}</span>
+              </div>
+            }
+          >
+            <h2 className={h2}>{t("Media", "Multimedia")}</h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              {t(
+                "Watch podcast episodes and educational videos featuring Dr. Paredes.",
+                "Vea episodios del podcast y videos educativos con el Dr. Paredes."
+              )}
+            </p>
+            <ReviewPlaceholder
+              className="mt-4"
+              en="Podcast and educational videos: Diana will send the Dropbox link. Videos will be added here once received."
+              es="Videos del podcast y educativos: Diana enviará el enlace de Dropbox. Los videos se agregarán aquí cuando se reciban."
+            />
+          </Block>
+
+          {/* Stay connected: image left */}
+          <Block
+            image={
+              <SectionImage
+                src="/images/stock/istock-comp-2096495180.webp"
+                alt={t("A smiling older woman using her phone", "Una señora mayor sonriente usando su teléfono")}
+                stockComp
+              />
+            }
+          >
+            <h2 className={h2}>{t("Stay Connected", "Manténgase en contacto")}</h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              {t(
+                "Follow us on Instagram and Facebook for office news, health education, and community updates.",
+                "Síganos en Instagram y Facebook para conocer las novedades de nuestra oficina, información de salud y actividades en la comunidad."
+              )}
+            </p>
+            <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <Button asChild variant="outline" className="min-h-11 border-brand-navy text-brand-navy hover:bg-brand-navy/5">
+                <a href={SITE.instagram} target="_blank" rel="noopener noreferrer">
+                  <Instagram className="mr-2 h-4 w-4" aria-hidden="true" />
+                  {SITE.instagramHandle}
+                </a>
+              </Button>
+              <span
+                data-review-placeholder="true"
+                className="inline-flex min-h-11 items-center rounded-md border-2 border-dashed border-amber-500/70 bg-amber-50 px-4 text-sm font-semibold text-amber-900"
+              >
+                <Facebook className="mr-2 h-4 w-4" aria-hidden="true" />
+                {t("Facebook (link pending)", "Facebook (enlace pendiente)")}
+              </span>
+            </div>
+            <ReviewPlaceholder
+              className="mt-4"
+              en="Facebook: need the exact public address of the Paredes Medical Corporation Facebook page to link it here."
+              es="Facebook: se necesita la dirección pública exacta de la página de Facebook de Paredes Medical Corporation para enlazarla aquí."
+            />
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              {t(
+                "For appointments, medication requests, or questions about your care, please call our office. Social media messages are not a channel for medical care.",
+                "Para citas, solicitudes de medicamentos o preguntas sobre su atención, llame a nuestra oficina. Los mensajes en redes sociales no son un medio para recibir atención médica."
+              )}
+            </p>
+          </Block>
         </div>
       </section>
 

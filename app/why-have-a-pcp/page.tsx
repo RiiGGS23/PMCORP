@@ -4,6 +4,7 @@ import { Phone, CheckCircle2 } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 import { SITE } from "@/lib/site"
 import { Button } from "@/components/ui/button"
+import { SectionImage } from "@/components/section-image"
 
 // Copy from Diana's draft: Why Have a PCP? EN (webpage2 p.4) / ¿Por qué tener un médico de
 // cabecera? ES (webpage1 p.6). Both pages had no handwritten marks.
@@ -51,8 +52,8 @@ export default function WhyHaveAPcpPage() {
       </section>
 
       <section className="bg-background">
-        <div className="mx-auto max-w-4xl px-4 py-14 md:py-16">
-          <div className="flex flex-col gap-4 leading-relaxed text-muted-foreground">
+        <div className="mx-auto max-w-6xl px-4 py-14 md:py-16">
+          <div className="flex max-w-4xl flex-col gap-4 leading-relaxed text-muted-foreground">
             <p>
               {t(
                 "Having a primary care physician, or PCP, gives you a consistent place to turn for routine care, new concerns, and support with ongoing health conditions.",
@@ -67,7 +68,9 @@ export default function WhyHaveAPcpPage() {
             </p>
           </div>
 
-          <h2 className="mt-10 text-2xl font-bold text-brand-navy md:text-3xl">
+          <div className="mt-10 flex flex-col gap-8 md:flex-row md:items-center">
+            <div className="flex-1">
+          <h2 className="text-2xl font-bold text-brand-navy md:text-3xl">
             {t("How Your PCP Helps", "¿Cómo le ayuda su médico de cabecera?")}
           </h2>
           <ul className="mt-4 flex flex-col gap-3">
@@ -78,8 +81,19 @@ export default function WhyHaveAPcpPage() {
               </li>
             ))}
           </ul>
+            </div>
+            <div className="w-full md:w-5/12">
+              <SectionImage
+                src="/images/stock/istock-comp-2176402709.webp"
+                alt={t("A doctor listening to an older patient's heart", "Un médico escuchando el corazón de una paciente mayor")}
+                stockComp
+              />
+            </div>
+          </div>
 
-          <h2 className="mt-10 text-2xl font-bold text-brand-navy md:text-3xl">
+          <div className="mt-10 flex flex-col gap-8 md:flex-row-reverse md:items-center">
+            <div className="flex-1">
+          <h2 className="text-2xl font-bold text-brand-navy md:text-3xl">
             {t("Why Come In When You Feel Well?", "¿Por qué acudir al médico si se siente bien?")}
           </h2>
           <div className="mt-4 flex flex-col gap-4 leading-relaxed text-muted-foreground">
@@ -95,6 +109,15 @@ export default function WhyHaveAPcpPage() {
                 "El tipo de visita preventiva y su frecuencia dependen de sus necesidades de salud y de los beneficios de su seguro."
               )}
             </p>
+          </div>
+            </div>
+            <div className="w-full md:w-5/12">
+              <SectionImage
+                src="/images/stock/istock-comp-502116925.webp"
+                alt={t("A happy older couple laughing together", "Una pareja de adultos mayores riendo juntos")}
+                stockComp
+              />
+            </div>
           </div>
         </div>
       </section>

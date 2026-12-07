@@ -1,15 +1,27 @@
 "use client"
 
-import { Phone, ShieldCheck, Heart, Stethoscope, Users, Network } from "lucide-react"
+import { Phone, ShieldCheck, Heart, Stethoscope, Users, Network, Clock, ExternalLink } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 import { SITE } from "@/lib/site"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
+import { SectionImage } from "@/components/section-image"
+import { MedicalAesthetics } from "@/components/medical-aesthetics"
 
 // Copy from Diana's draft: Our Services EN (webpage2 p.6) / Nuestros servicios ES (webpage1 p.4),
 // with "Corporation" added per her markup. The Spanish headline is Diana's draft text and still
 // needs final confirmation (a different wording was relayed from the Nov 7 call).
-const services = [
+// Dec 7 2026 (Diana's email): "Ongoing" -> "Chronic" in the title, new Coordination of Care
+// text (repeated items removed only, as she allowed shortening), new Immediate Care section.
+type Service = {
+  icon: typeof ShieldCheck
+  enTitle: string
+  esTitle: string
+  enDesc: string
+  esDesc: string
+  link?: { href: string; en: string; es: string }
+}
+const services: Service[] = [
   {
     icon: ShieldCheck,
     enTitle: "Preventive Care",
@@ -21,7 +33,7 @@ const services = [
   },
   {
     icon: Heart,
-    enTitle: "Management of Ongoing Conditions",
+    enTitle: "Management of Chronic Conditions",
     esTitle: "Control de enfermedades crónicas",
     enDesc:
       "We help patients manage conditions such as diabetes, high blood pressure, high cholesterol, and asthma. Your care may include reviewing medications, monitoring your progress, and discussing practical changes to support your health.",
@@ -51,9 +63,23 @@ const services = [
     enTitle: "Coordination of Care",
     esTitle: "Coordinación de su atención",
     enDesc:
-      "We work with specialists and other healthcare professionals to help coordinate your care. We also review recommendations and records from outside visits to better understand your overall health.",
+      "At Paredes Medical Corporation, we work with your specialists to coordinate your care. Through our affiliation with Desert Oasis Healthcare (DOHC), we help members connect with services such as wound care, stroke and diabetes care, respiratory care and infusion therapy, nutrition counseling, medication assistance, wellness programs and immediate care. DOHC also offers weight management, help quitting tobacco, stress management, health education, and life planning.",
     esDesc:
-      "Colaboramos con especialistas y otros profesionales de la salud para ayudar a coordinar su atención. También revisamos recomendaciones y registros de consultas externas para comprender mejor su salud en general.",
+      "En Paredes Medical Corporation, trabajamos con sus especialistas para coordinar su atención. Gracias a nuestra afiliación con Desert Oasis Healthcare (DOHC), ayudamos a los miembros a acceder a servicios como cuidado de heridas, atención para derrame cerebral y diabetes, atención respiratoria y terapia de infusión, asesoría nutricional, asistencia con medicamentos, programas de bienestar y atención inmediata. DOHC también ofrece control de peso, ayuda para dejar el tabaco, manejo del estrés, educación para la salud y planificación de vida.",
+  },
+  {
+    icon: Clock,
+    enTitle: "Immediate Care",
+    esTitle: "Atención inmediata",
+    enDesc:
+      "Through our affiliation with Desert Oasis Healthcare (DOHC), our DOHC members can access Immediate Care Centers for illnesses, infections, injuries, and other urgent health concerns. DOHC shares updates from your visit with your care team to help coordinate any follow-up you need.",
+    esDesc:
+      "Gracias a nuestra afiliación con Desert Oasis Healthcare (DOHC), nuestros miembros de DOHC pueden acudir a los Centros de Atención Inmediata (Immediate Care) por enfermedades, infecciones, lesiones y otros problemas de salud urgentes. DOHC comparte información de su visita con su equipo de atención para ayudar a coordinar el seguimiento que necesite.",
+    link: {
+      href: "https://www.mydohc.com/care-treatment/immediate/",
+      en: "Click here for the Immediate Care Clinic nearest you.",
+      es: "Haga clic aquí para encontrar la clínica de atención inmediata más cercana.",
+    },
   },
 ]
 
@@ -80,6 +106,28 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      {/* Photos (Diana's Dec 7 photos; the mobile-unit photos are held back until patient
+          consent is confirmed, so that slot shows a placeholder) */}
+      <section className="bg-background">
+        <div className="mx-auto grid max-w-6xl gap-4 px-4 pt-14 sm:grid-cols-3 md:pt-20">
+          <SectionImage
+            src="/images/dr-hands-800.webp"
+            alt={t("A doctor holding a patient's hands", "Un médico sosteniendo las manos de una paciente")}
+            aspect="aspect-[4/3]"
+          />
+          <SectionImage
+            src="/images/holding-hands-800.webp"
+            alt={t("Holding an older adult's hand", "Sosteniendo la mano de un adulto mayor")}
+            aspect="aspect-[4/3]"
+          />
+          <SectionImage
+            aspect="aspect-[4/3]"
+            pendingEn="mobile unit photos, waiting for patient consent confirmation"
+            pendingEs="fotos de la unidad móvil, en espera de confirmar el consentimiento de los pacientes"
+          />
+        </div>
+      </section>
+
       {/* Services */}
       <section className="bg-background">
         <div className="mx-auto max-w-6xl px-4 py-14 md:py-20">
@@ -92,10 +140,29 @@ export default function ServicesPage() {
                   </div>
                   <h2 className="text-lg font-bold text-brand-navy">{t(service.enTitle, service.esTitle)}</h2>
                   <p className="text-sm leading-relaxed text-muted-foreground">{t(service.enDesc, service.esDesc)}</p>
+                  {service.link && (
+                    <a
+                      href={service.link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-navy underline underline-offset-4 hover:text-brand-teal"
+                    >
+                      {t(service.link.en, service.link.es)}
+                      <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span className="sr-only">{t("(DOHC website, opens in a new tab)", "(sitio web de DOHC, se abre en una pestaña nueva)")}</span>
+                    </a>
+                  )}
                 </CardContent>
               </Card>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Medical Aesthetics (Diana's exact text, Dec 7 item 18) */}
+      <section id="medical-aesthetics" className="scroll-mt-24 bg-secondary">
+        <div className="mx-auto max-w-6xl px-4 py-14 md:py-20">
+          <MedicalAesthetics />
         </div>
       </section>
 

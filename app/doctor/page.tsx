@@ -6,6 +6,7 @@ import { Phone, GraduationCap, Award, Stethoscope, Globe, ArrowRight } from "luc
 import { useLanguage } from "@/lib/language-context"
 import { SITE } from "@/lib/site"
 import { Button } from "@/components/ui/button"
+import { SectionImage } from "@/components/section-image"
 
 export default function DoctorPage() {
   const { t } = useLanguage()
@@ -30,12 +31,15 @@ export default function DoctorPage() {
       {/* Doctor Profile */}
       <section className="bg-background">
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-10 px-4 py-16 md:flex-row md:py-20">
+          {/* Dec 7: Diana's standing photo of the doctor (exam room) replaces the photo with William. */}
           <div className="relative aspect-[3/4] w-full max-w-sm overflow-hidden rounded-xl shadow-lg">
             <Image
-              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Doctor%20with%20elderly%20male.png-yIKvdhQAleua8etVQDeqtgaE6tUqQy.jpeg"
-              alt="Dr. Gustavo Paredes, MD"
+              src="/images/dr-paredes-exam-room-1000.webp"
+              alt={t("Dr. Gustavo Paredes standing in an exam room", "El Dr. Gustavo Paredes de pie en un consultorio")}
               fill
+              sizes="(min-width: 768px) 384px, 100vw"
               className="object-cover"
+              style={{ objectPosition: "64% center" }}
             />
           </div>
           <div className="flex flex-1 flex-col gap-5">
@@ -125,7 +129,15 @@ export default function DoctorPage() {
 
       {/* Philosophy (from paredesmedicalcorp.com) */}
       <section className="bg-secondary">
-        <div className="mx-auto max-w-4xl px-4 py-16 text-center md:py-20">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-10 px-4 py-16 md:flex-row md:py-20">
+          <div className="w-full md:w-5/12">
+            <SectionImage
+              src="/images/stock/istock-comp-1445417525.webp"
+              alt={t("An older couple out for a walk", "Una pareja de adultos mayores caminando")}
+              stockComp
+            />
+          </div>
+          <div className="flex-1">
           <h2 className="mb-6 text-3xl font-bold text-brand-navy">
             {t("Prevention Is the Best Medicine", "La Prevención Es la Mejor Medicina")}
           </h2>
@@ -135,6 +147,7 @@ export default function DoctorPage() {
               "El Dr. Paredes cree firmemente que \"la prevención es la mejor medicina\", y se asegura de compartir este importante mensaje con todos sus pacientes. Para el Dr. Paredes, la verdadera recompensa es ver los cambios positivos en la vida de sus pacientes. Su meta es siempre apoyarlos en su camino hacia la salud, asegurando que se sientan atendidos en cada paso."
             )}
           </p>
+          </div>
         </div>
       </section>
     </div>

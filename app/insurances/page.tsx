@@ -1,15 +1,27 @@
 "use client"
 
-import { Phone } from "lucide-react"
+import Image from "next/image"
+import { Phone, ExternalLink } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 import { SITE } from "@/lib/site"
 import { Button } from "@/components/ui/button"
-import { ReviewPlaceholder } from "@/components/review-placeholder"
 
 // Copy from Diana's draft: Insurance EN (webpage2 p.5) / Seguros médicos ES (webpage1 p.5).
-// The old hardcoded HMO plan list was removed: Diana says it is stale and an official list
-// (or a link to DOHC's current accepted-plans page) is coming. Her note "mydohc.com/accepted
-// insurance" is not an exact URL, so no link is added until the exact URL is supplied.
+// Dec 7 2026 (Diana's email, item 6): new "Plans We Accept" text, her health plan logos, and
+// the DOHC accepted-insurance link she supplied. Logos are examples only (her wording).
+// UnitedHealthcare: her attachment was a web page, so the logo is the official one from uhc.com.
+const PLAN_LOGOS = [
+  { name: "Aetna", src: "/images/plans/plan-aetna.webp", w: 480, h: 95 },
+  { name: "Alignment Health", src: "/images/plans/plan-alignment-health.webp", w: 318, h: 160 },
+  { name: "Anthem Blue Cross", src: "/images/plans/plan-anthem.webp", w: 480, h: 119 },
+  { name: "Blue Shield of California", src: "/images/plans/plan-blue-shield-ca.webp", w: 480, h: 125 },
+  { name: "Cigna Healthcare", src: "/images/plans/plan-cigna.webp", w: 295, h: 160 },
+  { name: "Humana", src: "/images/plans/plan-humana.webp", w: 480, h: 98 },
+  { name: "SCAN Health Plan", src: "/images/plans/plan-scan.webp", w: 250, h: 72 },
+  { name: "UnitedHealthcare", src: "/images/plans/plan-unitedhealthcare.svg", w: 594, h: 186 },
+]
+const DOHC_ACCEPTED_INSURANCE = "https://www.mydohc.com/accepted-insurance/"
+
 export default function InsurancesPage() {
   const { t } = useLanguage()
 
@@ -32,25 +44,46 @@ export default function InsurancesPage() {
       <section className="bg-background">
         <div className="mx-auto max-w-4xl px-4 py-14 md:py-16">
           <h2 className="text-2xl font-bold text-brand-navy md:text-3xl">{t("Plans We Accept", "Seguros que aceptamos")}</h2>
-          <ReviewPlaceholder
-            className="mt-4"
-            en="Accepted plans: waiting for Diana's official list or the exact URL of DOHC's current accepted-insurance page. The previous plan list was removed because it is out of date."
-            es="Seguros aceptados: en espera de la lista oficial de Diana o de la dirección exacta de la página de seguros aceptados de DOHC. La lista anterior se eliminó porque está desactualizada."
-          />
-          <div className="mt-6 flex flex-col gap-4 leading-relaxed text-muted-foreground">
+          <div className="mt-4 flex flex-col gap-4 leading-relaxed text-muted-foreground">
             <p>
               {t(
-                "Participation can vary by the specific plan or network, even when the insurance company's name is the same. Please call our office before your first visit or whenever your coverage changes.",
-                "La participación puede variar según el plan o la red, aunque el nombre de la compañía de seguros sea el mismo. Llame a nuestra oficina antes de su primera visita o cuando cambie su cobertura."
+                "The health plans listed here are examples of plans we may accept. Our participation can vary by plan and network, even within the same insurance company.",
+                "Los planes de salud que aparecen aquí son ejemplos de planes que podemos aceptar. Nuestra participación puede variar según el plan y la red, incluso dentro de la misma compañía de seguros."
               )}
             </p>
             <p>
               {t(
-                "When you call, have your insurance card available so we can review the details with you. Your health plan can confirm your benefits, coverage, and any costs you may owe.",
-                "Al llamar, tenga a la mano su tarjeta de seguro para que podamos revisar los detalles con usted. Su plan de salud puede confirmar sus beneficios, cobertura y cualquier cantidad que le corresponda pagar."
+                "Before your first visit or if your insurance changes, please check with both your health plan and our office to confirm that Paredes Medical Corporation is in your network. Have your insurance card handy when you call.",
+                "Antes de su primera visita o si cambia su seguro, consulte tanto con su plan de salud como con nuestra oficina para confirmar que Paredes Medical Corporation forma parte de su red. Tenga a la mano su tarjeta de seguro cuando llame."
               )}
             </p>
           </div>
+          <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4" aria-label={t("Example health plans", "Ejemplos de planes de salud")}>
+            {PLAN_LOGOS.map((p) => (
+              <li key={p.name} className="flex h-24 items-center justify-center rounded-lg border border-border bg-white p-3">
+                <Image src={p.src} alt={p.name} width={p.w} height={p.h} className="max-h-14 w-auto object-contain" />
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-xs text-muted-foreground">
+            {t("Logos are trademarks of their respective owners.", "Los logotipos son marcas registradas de sus respectivos propietarios.")}
+          </p>
+          <p className="mt-6 leading-relaxed text-muted-foreground">
+            {t(
+              "For the latest information on plans that work with Desert Oasis Healthcare (DOHC), ",
+              "Para obtener la información más reciente sobre los planes que trabajan con Desert Oasis Healthcare (DOHC), "
+            )}
+            <a
+              href={DOHC_ACCEPTED_INSURANCE}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-semibold text-brand-navy underline underline-offset-4 hover:text-brand-teal"
+            >
+              {t("visit the DOHC website", "visite el sitio web de DOHC")}
+              <ExternalLink className="h-4 w-4" aria-hidden="true" />
+            </a>
+            .
+          </p>
 
           <h2 className="mt-10 text-2xl font-bold text-brand-navy md:text-3xl">
             {t("Selecting Dr. Paredes as Your Primary Care Physician", "Cómo elegir al Dr. Paredes como su médico de cabecera")}

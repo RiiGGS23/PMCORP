@@ -2,21 +2,24 @@
 
 import { useLanguage } from "@/lib/language-context"
 import { ReviewPlaceholder } from "@/components/review-placeholder"
+import { MedicalAesthetics } from "@/components/medical-aesthetics"
 
+// Dec 7 2026: Diana supplied the exact Medical Aesthetics text (shared with the Services page).
 export function AestheticsContent() {
   const { t } = useLanguage()
   return (
     <div className="flex flex-col">
       <section className="bg-brand-navy">
         <div className="mx-auto max-w-7xl px-4 py-16 text-center md:py-20">
-          <h1 className="text-4xl font-bold text-brand-warm-white md:text-5xl">{t("Aesthetics", "Estética")}</h1>
+          <p className="text-4xl font-bold text-brand-warm-white md:text-5xl">{t("Paredes Medical Aesthetics", "Paredes Medical Aesthetics")}</p>
         </div>
       </section>
       <section className="bg-background">
-        <div className="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-14 md:py-16">
+        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-14 md:py-16">
+          <MedicalAesthetics showPageLink={false} headingLevel="h1" />
           <ReviewPlaceholder
-            en="Aesthetics page content is pending: approved text, the link to the separate aesthetics website, and which services may be listed (no services are listed until licensing and approval are complete)."
-            es="El contenido de la página de estética está pendiente: texto aprobado, el enlace al sitio web de estética (entidad separada) y qué servicios se pueden mencionar (no se mencionan servicios hasta completar la licencia y la aprobación)."
+            en="Still pending for this page: any additional aesthetics copy or photos from Diana. The Spanish text is a translation that needs Diana's proofread."
+            es="Pendiente para esta página: texto o fotos adicionales de estética de parte de Diana. El texto en español es una traducción que Diana debe revisar."
           />
         </div>
       </section>

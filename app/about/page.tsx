@@ -1,17 +1,36 @@
 "use client"
 
 import Image from "next/image"
-import { Phone, GraduationCap, ImageOff } from "lucide-react"
+import { Phone, GraduationCap, UserRound, Video } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 import { SITE } from "@/lib/site"
 import { Button } from "@/components/ui/button"
 import { ReviewPlaceholder } from "@/components/review-placeholder"
+import { SectionImage } from "@/components/section-image"
 
 // Copy from Diana's draft: About Us EN (webpage2 p.7) / Conózcanos ES (webpage1 p.3),
 // with her markup applied (Corporation, no "A.", English/Spanish line struck).
-// Per the Nov 7 relayed decision, About shows only the doctor bio; staff mini-bios are
-// removed and staff appear as photos only. No staff names or NP details until supplied.
-const STAFF_PHOTO_SLOTS = 8 // Diana drew 8 "PIC" boxes on webpage2 p.7
+// Per the Nov 7 relayed decision, About shows only the doctor bio; staff appear as photos.
+// Dec 7 2026 (Diana's emails): team names, titles, photos and display order. Titles not given
+// (Cecilia García, Diana Paredes) stay pending; people without photos get a neutral placeholder.
+type TeamMember = { name: string; titleEn?: string; titleEs?: string; photo?: string }
+const TEAM: TeamMember[] = [
+  { name: "Stephanie Montalvo", titleEn: "FNP-C, Nurse Practitioner", titleEs: "FNP-C, Enfermera practicante" },
+  { name: "Diana Paredes" },
+  { name: "Idalia Corral", titleEn: "Office Manager", titleEs: "Gerente de oficina" },
+  {
+    name: "Diana Fuentes",
+    titleEn: "Scheduler/Receptionist",
+    titleEs: "Programación de citas/Recepción",
+    photo: "/images/staff/staff-diana-fuentes-600.webp",
+  },
+  { name: "Joel Magaña", titleEn: "Scheduler/Receptionist", titleEs: "Programación de citas/Recepción" },
+  { name: "Leticia Arellano", titleEn: "CMA", titleEs: "CMA", photo: "/images/staff/staff-leticia-arellano-600.webp" },
+  { name: "Cecilia García" },
+  { name: "Carolina Arriaga", titleEn: "CMA", titleEs: "CMA", photo: "/images/staff/staff-carolina-arriaga-600.webp" },
+  { name: "Elizabeth Vargas", titleEn: "CMA", titleEs: "CMA", photo: "/images/staff/staff-elizabeth-vargas-600.webp" },
+  { name: "Jazmin Román", titleEn: "MA", titleEs: "MA" },
+]
 
 export default function AboutPage() {
   const { t } = useLanguage()
@@ -29,7 +48,8 @@ export default function AboutPage() {
 
       {/* Intro */}
       <section className="bg-background">
-        <div className="mx-auto max-w-4xl px-4 py-14 md:py-16">
+        <div className="mx-auto flex max-w-6xl flex-col-reverse gap-8 px-4 py-14 md:flex-row md:items-start md:py-16">
+          <div className="flex-1">
           <h2 className="text-2xl font-bold text-brand-navy md:text-3xl">
             {t("Personal Care. Lasting Relationships.", "Atención personal. Relaciones duraderas.")}
           </h2>
@@ -53,28 +73,49 @@ export default function AboutPage() {
               )}
             </p>
           </div>
+          </div>
+          <div className="w-full md:w-5/12">
+            <SectionImage
+              src="/images/stock/istock-comp-1739325597.webp"
+              alt={t("A caregiver comforting a smiling older woman", "Una cuidadora acompañando a una señora mayor sonriente")}
+              stockComp
+            />
+          </div>
         </div>
       </section>
 
       {/* Doctor bio */}
       <section className="bg-secondary">
         <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 py-14 md:flex-row md:py-16">
-          <div className="relative mx-auto aspect-[3/4] w-full max-w-sm shrink-0 overflow-hidden rounded-xl shadow-lg">
-            <Image
-              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Doctor%20with%20elderly%20male.png-yIKvdhQAleua8etVQDeqtgaE6tUqQy.jpeg"
-              alt={t("Dr. Gustavo Paredes, M.D.", "Dr. Gustavo Paredes")}
-              fill
-              className="object-cover"
-            />
+          <div className="mx-auto flex w-full max-w-sm shrink-0 flex-col gap-4">
+            <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl shadow-lg">
+              <Image
+                src="/images/dr-paredes-exam-room-1000.webp"
+                alt={t("Dr. Gustavo Paredes in the exam room", "El Dr. Gustavo Paredes en el consultorio")}
+                fill
+                sizes="(min-width: 768px) 384px, 100vw"
+                className="object-cover"
+                style={{ objectPosition: "64% center" }}
+              />
+            </div>
+            {/* Bio video slot: Diana will send the video (Dropbox). */}
+            <div
+              data-review-placeholder="true"
+              className="flex aspect-video w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-amber-500/70 bg-amber-50 p-4 text-center text-amber-900"
+            >
+              <Video className="h-8 w-8" aria-hidden="true" />
+              <span className="text-sm font-semibold">{t("Dr. Paredes bio video", "Video biográfico del Dr. Paredes")}</span>
+              <span className="text-xs">{t("Pending: video not received yet", "Pendiente: aún no se ha recibido el video")}</span>
+            </div>
           </div>
           <div className="flex flex-1 flex-col gap-4">
             <h2 className="text-3xl font-bold text-brand-navy">
-              {t("Meet Gustavo Paredes, M.D.", "Conozca al Dr. Gustavo Paredes")}
+              {t("Meet Dr. Paredes", "Conozca al Dr. Paredes")}
             </h2>
             <p className="leading-relaxed text-muted-foreground">
               {t(
-                "Dr. Gustavo Paredes is a family medicine physician with additional fellowship training in geriatrics. Originally from Guatemala, he brings a personal commitment to serving the community and building meaningful relationships with his patients.",
-                "El Dr. Gustavo Paredes es médico de medicina familiar con formación adicional en geriatría, el cuidado de la salud de los adultos mayores. Originario de Guatemala, tiene un compromiso personal con el servicio a la comunidad y con establecer relaciones de confianza con sus pacientes."
+                "Dr. Gustavo Paredes is a family medicine physician with additional fellowship training in Geriatrics. Originally from Guatemala, he brings a personal commitment to serving the community and building meaningful relationships with his patients.",
+                "El Dr. Gustavo Paredes es médico de medicina familiar con formación adicional en Geriatría, el cuidado de la salud de los adultos mayores. Originario de Guatemala, tiene un compromiso personal con el servicio a la comunidad y con establecer relaciones de confianza con sus pacientes."
               )}
             </p>
             <p className="leading-relaxed text-muted-foreground">
@@ -136,19 +177,38 @@ export default function AboutPage() {
           </p>
           <ReviewPlaceholder
             className="mt-6"
-            en="Staff photos have not been supplied yet. Slots below are empty placeholders; no names or captions until Diana sends the photos. Nurse practitioner bio deferred until the doctor decides."
-            es="Aún no se han recibido las fotos del personal. Los espacios son marcadores vacíos; sin nombres ni descripciones hasta que Diana envíe las fotos. La biografía de la enfermera practicante queda pendiente de la decisión del doctor."
+            en="Still pending: photos for Stephanie Montalvo, Idalia Corral, Joel Magaña and Jazmin Román, and titles for Diana Paredes and Cecilia García."
+            es="Pendiente: fotos de Stephanie Montalvo, Idalia Corral, Joel Magaña y Jazmin Román, y los cargos de Diana Paredes y Cecilia García."
           />
-          <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-            {Array.from({ length: STAFF_PHOTO_SLOTS }).map((_, i) => (
-              <li
-                key={i}
-                className="flex aspect-[3/4] flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border bg-secondary text-muted-foreground"
-              >
-                <ImageOff className="h-8 w-8" aria-hidden="true" />
-                <span className="text-xs font-semibold uppercase tracking-wide">
-                  {t("Photo pending", "Foto pendiente")}
-                </span>
+          <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {TEAM.map((m) => (
+              <li key={m.name} className="flex flex-col gap-2">
+                {m.photo ? (
+                  <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl shadow-sm">
+                    <Image
+                      src={m.photo}
+                      alt={m.name}
+                      fill
+                      sizes="(min-width: 1024px) 220px, (min-width: 640px) 30vw, 45vw"
+                      className="object-cover"
+                    />
+                  </div>
+                ) : (
+                  <div className="flex aspect-[3/4] w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border bg-secondary text-muted-foreground">
+                    <UserRound className="h-10 w-10" aria-hidden="true" />
+                    <span className="text-xs font-semibold uppercase tracking-wide">{t("Photo coming soon", "Foto próximamente")}</span>
+                  </div>
+                )}
+                <div>
+                  <p className="font-bold leading-tight text-brand-navy">{m.name}</p>
+                  {m.titleEn ? (
+                    <p className="text-sm text-muted-foreground">{t(m.titleEn, m.titleEs ?? m.titleEn)}</p>
+                  ) : (
+                    <p data-review-placeholder="true" className="text-xs font-semibold text-amber-800">
+                      {t("Title pending", "Cargo pendiente")}
+                    </p>
+                  )}
+                </div>
               </li>
             ))}
           </ul>
