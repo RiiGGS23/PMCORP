@@ -35,7 +35,7 @@ export default function DoctorPage() {
           <div className="relative aspect-[3/4] w-full max-w-sm overflow-hidden rounded-xl shadow-lg">
             <Image
               src="/images/dr-paredes-portrait-1000.webp"
-              alt={t("Dr. Gustavo Paredes standing in an exam room", "El Dr. Gustavo Paredes de pie en un consultorio")}
+              alt={t("Dr. Gustavo Paredes in his white coat", "El Dr. Gustavo Paredes con su bata blanca")}
               fill
               sizes="(min-width: 768px) 384px, 100vw"
               className="object-cover"
