@@ -34,12 +34,12 @@ export default function DoctorPage() {
           {/* Dec 7: Diana's standing photo of the doctor (exam room) replaces the photo with William. */}
           <div className="relative aspect-[3/4] w-full max-w-sm overflow-hidden rounded-xl shadow-lg">
             <Image
-              src="/images/dr-paredes-exam-room-1000.webp"
+              src="/images/dr-paredes-portrait-1000.webp"
               alt={t("Dr. Gustavo Paredes standing in an exam room", "El Dr. Gustavo Paredes de pie en un consultorio")}
               fill
               sizes="(min-width: 768px) 384px, 100vw"
               className="object-cover"
-              style={{ objectPosition: "64% center" }}
+              style={{ objectPosition: "center 20%" }}
             />
           </div>
           <div className="flex flex-1 flex-col gap-5">
@@ -132,9 +132,8 @@ export default function DoctorPage() {
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-10 px-4 py-16 md:flex-row md:py-20">
           <div className="w-full md:w-5/12">
             <SectionImage
-              src="/images/stock/istock-comp-1445417525.webp"
-              alt={t("An older couple out for a walk", "Una pareja de adultos mayores caminando")}
-              stockComp
+              src="/images/events/event-04-640.webp"
+              alt={t("Staff member assisting a visitor at a Desert Oasis Healthcare mobile health event", "Miembro del personal ayudando a un visitante en un evento de salud móvil de Desert Oasis Healthcare")}
             />
           </div>
           <div className="flex-1">

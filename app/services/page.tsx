@@ -106,8 +106,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Photos (Diana's Dec 7 photos; the mobile-unit photos are held back until patient
-          consent is confirmed, so that slot shows a placeholder) */}
+      {/* Photos (Diana's Dec 7 photos plus a cleared DOHC mobile health event photo, Dec 8) */}
       <section className="bg-background">
         <div className="mx-auto grid max-w-6xl gap-4 px-4 pt-14 sm:grid-cols-3 md:pt-20">
           <SectionImage
@@ -121,9 +120,9 @@ export default function ServicesPage() {
             aspect="aspect-[4/3]"
           />
           <SectionImage
+            src="/images/events/event-05-640.webp"
+            alt={t("Staff member assisting a visitor at a Desert Oasis Healthcare mobile health event", "Miembro del personal ayudando a un visitante en un evento de salud móvil de Desert Oasis Healthcare")}
             aspect="aspect-[4/3]"
-            pendingEn="mobile unit photos, waiting for patient consent confirmation"
-            pendingEs="fotos de la unidad móvil, en espera de confirmar el consentimiento de los pacientes"
           />
         </div>
       </section>

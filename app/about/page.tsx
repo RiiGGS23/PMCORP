@@ -76,9 +76,8 @@ export default function AboutPage() {
           </div>
           <div className="w-full md:w-5/12">
             <SectionImage
-              src="/images/stock/istock-comp-1739325597.webp"
-              alt={t("A caregiver comforting a smiling older woman", "Una cuidadora acompañando a una señora mayor sonriente")}
-              stockComp
+              src="/images/events/event-07-640.webp"
+              alt={t("Staff member assisting a visitor at a Desert Oasis Healthcare mobile health event", "Miembro del personal ayudando a un visitante en un evento de salud móvil de Desert Oasis Healthcare")}
             />
           </div>
         </div>

@@ -25,7 +25,7 @@ const FORMS = [
 type Resource = { en: string; es: string; href?: string; external?: boolean; pendingEn?: string; pendingEs?: string }
 const additionalResources: Resource[] = [
   { en: "New Patient Forms", es: "Formularios para nuevos pacientes", href: "#new-patient-forms" },
-  { en: "Health Plan Classes & Events", es: "Clases y eventos del plan de salud", href: "https://www.mydohc.com/classes-events/", external: true },
+  { en: "DOHC Health Plan Classes & Events", es: "Clases y eventos del plan de salud de DOHC", href: "https://www.mydohc.com/classes-events/", external: true },
   { en: "DOHC Patient Resources", es: "Recursos para pacientes de DOHC", href: "https://www.mydohc.com/patient-resources/", external: true },
   {
     en: "Educational Flyers",
@@ -75,9 +75,8 @@ export default function ResourcesPage() {
             reverse
             image={
               <SectionImage
-                src="/images/stock/istock-comp-1761462253.webp"
-                alt={t("A health worker reviewing paperwork with an older couple", "Una trabajadora de salud revisando documentos con una pareja mayor")}
-                stockComp
+                src="/images/events/event-02-640.webp"
+                alt={t("Staff member assisting a visitor at a Desert Oasis Healthcare mobile health event", "Miembro del personal ayudando a un visitante en un evento de salud móvil de Desert Oasis Healthcare")}
               />
             }
           >
@@ -161,9 +160,8 @@ export default function ResourcesPage() {
             reverse
             image={
               <SectionImage
-                src="/images/stock/istock-comp-2207015501.webp"
-                alt={t("A physician talking with an older woman", "Una médica conversando con una señora mayor")}
-                stockComp
+                src="/images/events/event-06-640.webp"
+                alt={t("Staff member assisting a visitor at a Desert Oasis Healthcare mobile health event", "Miembro del personal ayudando a un visitante en un evento de salud móvil de Desert Oasis Healthcare")}
               />
             }
           >
@@ -174,11 +172,9 @@ export default function ResourcesPage() {
                 "Si tiene preguntas sobre un resultado o una referencia pendiente, llame a nuestra oficina. Indíquenos cuándo y dónde se realizó el estudio o a qué especialista fue referido para que podamos ayudarle."
               )}
             </p>
-            <ReviewPlaceholder
-              className="mt-4"
-              en="Test Results wording is still draft text, waiting for Diana's final wording."
-              es="El texto de Resultados sigue siendo un borrador, en espera del texto final de Diana."
-            />
+            <p data-review-placeholder="true" className="mt-3 text-sm italic text-muted-foreground">
+              {t("One more sentence is coming for this section.", "Pronto se agregará una oración más a esta sección.")}
+            </p>
           </Block>
 
           {/* Additional resources: image left */}

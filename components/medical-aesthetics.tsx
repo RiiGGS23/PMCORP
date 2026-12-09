@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
@@ -39,6 +40,19 @@ export function MedicalAesthetics() {
         />
       </div>
       <div className="flex flex-1 flex-col gap-4">
+        <Link
+          href="/aesthetics"
+          className="inline-block w-24 self-start rounded-lg bg-white p-1.5 shadow-sm sm:w-28"
+          aria-label={t("Paredes Medical Aesthetics", "Paredes Medical Aesthetics")}
+        >
+          <Image
+            src="/images/aesthetics/pma-logo-480.webp"
+            alt="Paredes Medical Aesthetics"
+            width={480}
+            height={496}
+            className="h-auto w-full"
+          />
+        </Link>
         <h2 className="text-3xl font-bold text-brand-navy">{t("Medical Aesthetics", "Medicina estética")}</h2>
         <p className="leading-relaxed text-muted-foreground">
           {t(

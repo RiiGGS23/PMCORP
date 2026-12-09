@@ -53,7 +53,8 @@ export default function WhyHaveAPcpPage() {
 
       <section className="bg-background">
         <div className="mx-auto max-w-6xl px-4 py-14 md:py-16">
-          <div className="flex max-w-4xl flex-col gap-4 leading-relaxed text-muted-foreground">
+          <div className="flex flex-col gap-8 md:flex-row md:items-center">
+          <div className="order-2 flex flex-1 flex-col gap-4 leading-relaxed text-muted-foreground md:order-1">
             <p>
               {t(
                 "Having a primary care physician, or PCP, gives you a consistent place to turn for routine care, new concerns, and support with ongoing health conditions.",
@@ -67,9 +68,16 @@ export default function WhyHaveAPcpPage() {
               )}
             </p>
           </div>
+          <div className="order-1 w-full md:order-2 md:w-5/12">
+            <SectionImage
+              src="/images/events/event-01-640.webp"
+              alt={t("Staff member assisting a visitor at a Desert Oasis Healthcare mobile health event", "Miembro del personal ayudando a un visitante en un evento de salud móvil de Desert Oasis Healthcare")}
+            />
+          </div>
+          </div>
 
-          <div className="mt-10 flex flex-col gap-8 md:flex-row md:items-center">
-            <div className="flex-1">
+          <div className="mt-10">
+            <div>
           <h2 className="text-2xl font-bold text-brand-navy md:text-3xl">
             {t("How Your PCP Helps", "¿Cómo le ayuda su médico de cabecera?")}
           </h2>
@@ -81,13 +89,6 @@ export default function WhyHaveAPcpPage() {
               </li>
             ))}
           </ul>
-            </div>
-            <div className="w-full md:w-5/12">
-              <SectionImage
-                src="/images/stock/istock-comp-2176402709.webp"
-                alt={t("A doctor listening to an older patient's heart", "Un médico escuchando el corazón de una paciente mayor")}
-                stockComp
-              />
             </div>
           </div>
 
@@ -113,9 +114,8 @@ export default function WhyHaveAPcpPage() {
             </div>
             <div className="w-full md:w-5/12">
               <SectionImage
-                src="/images/stock/istock-comp-502116925.webp"
-                alt={t("A happy older couple laughing together", "Una pareja de adultos mayores riendo juntos")}
-                stockComp
+                src="/images/events/event-09-640.webp"
+                alt={t("Staff member assisting a visitor at a Desert Oasis Healthcare mobile health event", "Miembro del personal ayudando a un visitante en un evento de salud móvil de Desert Oasis Healthcare")}
               />
             </div>
           </div>

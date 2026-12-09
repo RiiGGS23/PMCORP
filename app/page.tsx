@@ -28,7 +28,7 @@ export default function HomePage() {
       {/* Hero Section: mobile-first. Photo stacks above text on phones/tablets so nothing
           overlaps Dr. Paredes' face; on large screens text sits left, photo right. */}
       <section className="bg-brand-navy">
-        <div className="mx-auto grid max-w-7xl lg:min-h-[560px] lg:grid-cols-2">
+        <div className="mx-auto grid max-w-7xl lg:min-h-[560px] lg:grid-cols-[3fr_2fr]">
           {/* Photo */}
           <div className="relative order-1 lg:order-2">
             <picture>
@@ -59,23 +59,26 @@ export default function HomePage() {
           {/* Text */}
           <div className="order-2 flex flex-col items-center gap-4 px-5 py-8 text-center sm:py-10 lg:order-1 lg:items-start lg:justify-center lg:px-10 lg:py-16 lg:text-left">
             {/* Heading with the BusinessRate badge as a "sticker" beside it (Gustavo, Nov 9).
-                Sizes chosen so the heading never collides with the badge at 390px or at lg. */}
-            <div className="flex items-center justify-center gap-3 sm:gap-4 lg:justify-start">
-              <h1 className="min-w-0 text-balance text-[2rem] font-bold leading-tight tracking-tight text-brand-warm-white sm:text-5xl xl:text-6xl">
-                Paredes Medical Corporation
+                Dec 8: Diana asked for the badge to be much bigger, about the full height of the
+                two-line title and to its right, on mobile too. The title is a little smaller on
+                phones so both fit on one row at 390px. Badge files are regenerated from the
+                full-resolution source (/workspace/paredes/assets/businessrate-best-of-2026-badge.jpg). */}
+            <div className="flex w-full items-center justify-center gap-2 min-[360px]:gap-3 sm:gap-5 lg:justify-start">
+              <h1 className="shrink-0 text-[1.5rem] font-bold leading-tight tracking-tight text-brand-warm-white min-[360px]:text-[1.7rem] min-[400px]:text-[1.9rem] sm:text-5xl lg:text-[2.75rem] xl:text-6xl">
+                <span className="whitespace-nowrap">Paredes Medical</span><br /><span className="whitespace-nowrap">Corporation</span>
               </h1>
               <a
                 href="#award"
                 className="shrink-0 rotate-6 rounded-md transition-transform hover:rotate-3 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-teal motion-reduce:transition-none"
               >
                 <img
-                  src="/images/businessrate-badge-260.webp"
-                  srcSet="/images/businessrate-badge-160.webp 160w, /images/businessrate-badge-260.webp 260w"
-                  sizes="(min-width: 1280px) 128px, (min-width: 1024px) 110px, (min-width: 640px) 96px, 76px"
+                  src="/images/badge-520.webp"
+                  srcSet="/images/badge-320.webp 320w, /images/badge-520.webp 520w, /images/badge-780.webp 780w"
+                  sizes="(min-width: 1280px) 260px, (min-width: 1024px) 220px, (min-width: 640px) 190px, 120px"
                   alt={t("BusinessRate Best of 2026 Award Winner", "Ganador del premio Best of 2026 de BusinessRate")}
-                  width={260}
-                  height={231}
-                  className="h-auto w-[76px] drop-shadow-[0_4px_10px_rgba(0,0,0,0.45)] sm:w-24 lg:w-[110px] xl:w-32"
+                  width={1141}
+                  height={1011}
+                  className="h-auto w-[112px] drop-shadow-[0_4px_10px_rgba(0,0,0,0.45)] min-[360px]:w-[122px] sm:w-[190px] lg:w-[190px] xl:w-[210px]"
                 />
               </a>
             </div>

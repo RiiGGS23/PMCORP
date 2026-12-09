@@ -88,6 +88,26 @@ export function DohcAssistance({ id }: { id?: string }) {
           es="Fuera del área: las instrucciones y el texto están pendientes de Diana."
         />
 
+        <p className="mt-6 text-center text-sm text-muted-foreground">
+          {t("Read ", "Lea el ")}
+          <a
+            href="https://www.mydohc.com/about/privacy-policy/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 font-semibold text-brand-navy underline underline-offset-4 hover:text-brand-teal"
+          >
+            {t("Desert Oasis Healthcare's Notice of Privacy Practices", "Aviso de prácticas de privacidad de Desert Oasis Healthcare")}
+            <ExternalLink className="h-4 w-4" aria-hidden="true" />
+            <span className="sr-only">{t("(DOHC website, opens in a new tab)", "(sitio web de DOHC, se abre en una pestaña nueva)")}</span>
+          </a>
+          .
+        </p>
+        <ReviewPlaceholder
+          className="mt-4"
+          en="Special wording for this section is coming from Diana."
+          es="Diana enviará un texto especial para esta sección."
+        />
+
         <p className="mt-6 flex items-center justify-center gap-2 text-center font-semibold text-brand-navy">
           <AlertTriangle className="h-5 w-5 shrink-0 text-brand-red" aria-hidden="true" />
           {t(
