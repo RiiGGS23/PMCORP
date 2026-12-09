@@ -6,6 +6,7 @@ import { useLanguage } from "@/lib/language-context"
 import { SITE } from "@/lib/site"
 import { SectionImage } from "@/components/section-image"
 import { AESTHETICS_INSTAGRAM, AESTHETICS_BULLETS } from "@/components/medical-aesthetics"
+import { CherryWidgets } from "@/components/cherry-widgets"
 
 // Standalone landing page for Paredes Medical Aesthetics. All wording is Diana's exact Dec 7
 // 2026 text (Spanish is our translation and needs her proofread). No prices, results, claims,
@@ -41,6 +42,9 @@ export function AestheticsLanding() {
                 <Instagram className="mr-2 h-5 w-5" aria-hidden="true" />
                 @paredes.aesthetics
                 <span className="sr-only">{t("(Instagram, opens in a new tab)", "(Instagram, se abre en una pestaña nueva)")}</span>
+              </a>
+              <a href="#cherry-financing" className={igBtn}>
+                {t("Financing available", "Financiamiento disponible")}
               </a>
             </div>
           </div>
@@ -91,6 +95,18 @@ export function AestheticsLanding() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* Payment plans with Cherry (Dec 8 2026, Gustavo: "build it into the preview"). Aesthetics only. */}
+      <section id="cherry-financing" className="scroll-mt-24" aria-labelledby="cherry-financing-title">
+        <div className="mx-auto max-w-6xl px-4 py-14 md:py-16">
+          <h2 id="cherry-financing-title" className="text-3xl font-bold text-[var(--pma-rose-deep)]">
+            {t("Payment Plans with Cherry", "Planes de pago con Cherry")}
+          </h2>
+          <div className="mt-6">
+            <CherryWidgets />
+          </div>
         </div>
       </section>
 
