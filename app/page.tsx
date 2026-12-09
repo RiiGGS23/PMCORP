@@ -207,12 +207,12 @@ export default function HomePage() {
             </div>
             <div className="relative mt-8 aspect-[3/4] w-1/2 overflow-hidden rounded-xl shadow-lg">
               <Image
-                src="/images/dr-paredes-exam-room-600.webp"
-                alt={t("Dr. Paredes in the exam room", "El Dr. Paredes en el consultorio")}
+                src="/images/dr-paredes-portrait-600.webp"
+                alt={t("Dr. Gustavo Paredes, M.D.", "El Dr. Gustavo Paredes")}
                 fill
                 sizes="(min-width: 768px) 25vw, 50vw"
                 className="object-cover"
-                style={{ objectPosition: "64% center" }}
+                style={{ objectPosition: "center 15%" }}
               />
             </div>
           </div>
