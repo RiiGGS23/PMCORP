@@ -17,6 +17,7 @@ const navItems = [
   { en: "Insurance", es: "Seguros", href: "/insurances" },
   { en: "Resources", es: "Recursos", href: "/resources" },
   { en: "Contact", es: "Contacto", href: "/contact" },
+  { en: "Aesthetics", es: "Estética", href: "/aesthetics" },
 ]
 
 export function SiteHeader() {
@@ -86,7 +87,7 @@ export function SiteHeader() {
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden items-center gap-1 lg:flex" aria-label={t("Main navigation", "Navegación principal")}>
+          <nav className="hidden items-center gap-1 xl:flex" aria-label={t("Main navigation", "Navegación principal")}>
             {navItems.map((item) => (
               <Link
                 key={item.href}
@@ -111,7 +112,7 @@ export function SiteHeader() {
             </Button>
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="flex h-12 w-12 items-center justify-center rounded-md text-foreground hover:bg-secondary lg:hidden"
+              className="flex h-12 w-12 items-center justify-center rounded-md text-foreground hover:bg-secondary xl:hidden"
               aria-label={mobileOpen ? t("Close menu", "Cerrar menú") : t("Open menu", "Abrir menú")}
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav"
@@ -123,7 +124,7 @@ export function SiteHeader() {
 
         {/* Mobile nav */}
         {mobileOpen && (
-          <nav id="mobile-nav" className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-border bg-card px-4 pb-4 lg:hidden" aria-label={t("Mobile navigation", "Navegación móvil")}>
+          <nav id="mobile-nav" className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-border bg-card px-4 pb-4 xl:hidden" aria-label={t("Mobile navigation", "Navegación móvil")}>
             {navItems.map((item) => (
               <Link
                 key={item.href}

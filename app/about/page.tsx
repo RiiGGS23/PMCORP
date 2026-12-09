@@ -89,12 +89,12 @@ export default function AboutPage() {
           <div className="mx-auto flex w-full max-w-sm shrink-0 flex-col gap-4">
             <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl shadow-lg">
               <Image
-                src="/images/dr-paredes-exam-room-1000.webp"
-                alt={t("Dr. Gustavo Paredes in the exam room", "El Dr. Gustavo Paredes en el consultorio")}
+                src="/images/dr-paredes-portrait-1000.webp"
+                alt={t("Dr. Gustavo Paredes, M.D.", "El Dr. Gustavo Paredes")}
                 fill
                 sizes="(min-width: 768px) 384px, 100vw"
                 className="object-cover"
-                style={{ objectPosition: "64% center" }}
+                style={{ objectPosition: "center 15%" }}
               />
             </div>
             {/* Bio video slot: Diana will send the video (Dropbox). */}
