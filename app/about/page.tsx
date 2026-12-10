@@ -1,7 +1,8 @@
 "use client"
 
 import Image from "next/image"
-import { Phone, GraduationCap, UserRound, Video } from "lucide-react"
+import { Phone, GraduationCap, UserRound } from "lucide-react"
+import { BioVideo } from "@/components/bio-video"
 import { useLanguage } from "@/lib/language-context"
 import { SITE } from "@/lib/site"
 import { Button } from "@/components/ui/button"
@@ -97,15 +98,8 @@ export default function AboutPage() {
                 style={{ objectPosition: "center 15%" }}
               />
             </div>
-            {/* Bio video slot: Diana will send the video (Dropbox). */}
-            <div
-              data-review-placeholder="true"
-              className="flex aspect-video w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-amber-500/70 bg-amber-50 p-4 text-center text-amber-900"
-            >
-              <Video className="h-8 w-8" aria-hidden="true" />
-              <span className="text-sm font-semibold">{t("Dr. Paredes bio video", "Video biográfico del Dr. Paredes")}</span>
-              <span className="text-xs">{t("Pending: video not received yet", "Pendiente: aún no se ha recibido el video")}</span>
-            </div>
+            {/* Bio video: DOHC production, approved for use by Gustavo Dec 10 2026. Replaces the pending box. */}
+            <BioVideo />
           </div>
           <div className="flex flex-1 flex-col gap-4">
             <h2 className="text-3xl font-bold text-brand-navy">
