@@ -7,6 +7,21 @@ import { ReviewPlaceholder } from "@/components/review-placeholder"
 
 // After-hours assistance block (Diana's markup: "24/7 Assistance", "Immediate Care",
 // "Out of Area"). Phone numbers and descriptions come only from DOHC's contact page.
+// Dec 10 (Diana): small neutral box where the DOHC logo will go. The logo itself is NOT included;
+// it is to be supplied by DOHC / Diana, not pulled from their website.
+function DohcLogoSlot() {
+  const { t } = useLanguage()
+  return (
+    <div
+      role="img"
+      aria-label={t("DOHC logo (coming soon)", "Logotipo de DOHC (próximamente)")}
+      className="flex h-12 w-28 shrink-0 items-center justify-center rounded-md border-2 border-dashed border-border bg-secondary text-xs font-semibold text-muted-foreground"
+    >
+      {t("DOHC logo", "Logotipo de DOHC")}
+    </div>
+  )
+}
+
 export function DohcAssistance({ id }: { id?: string }) {
   const { t } = useLanguage()
   return (
@@ -26,7 +41,10 @@ export function DohcAssistance({ id }: { id?: string }) {
 
         <div className="grid gap-6 md:grid-cols-2">
           <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-6 shadow-sm">
-            <p className="text-xs font-bold uppercase tracking-wider text-brand-teal">DOHC</p>
+            <div className="flex items-start justify-between gap-3">
+              <p className="text-xs font-bold uppercase tracking-wider text-brand-teal">DOHC</p>
+              <DohcLogoSlot />
+            </div>
             <h3 className="text-xl font-bold text-brand-navy">
               {t("DOHC 24/7 Patient Helpline", "Línea de ayuda para pacientes de DOHC, 24/7")}
             </h3>
@@ -52,7 +70,10 @@ export function DohcAssistance({ id }: { id?: string }) {
           </div>
 
           <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-6 shadow-sm">
-            <p className="text-xs font-bold uppercase tracking-wider text-brand-teal">DOHC</p>
+            <div className="flex items-start justify-between gap-3">
+              <p className="text-xs font-bold uppercase tracking-wider text-brand-teal">DOHC</p>
+              <DohcLogoSlot />
+            </div>
             <h3 className="flex items-center gap-2 text-xl font-bold text-brand-navy">
               <Headphones className="h-5 w-5 text-brand-teal" aria-hidden="true" />
               {t("DOHC Immediate Care: Call Us First", "Atención inmediata de DOHC: Call Us First")}

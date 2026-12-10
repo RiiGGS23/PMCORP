@@ -5,7 +5,7 @@ import { useLanguage } from "@/lib/language-context"
 import { SITE } from "@/lib/site"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { SectionImage } from "@/components/section-image"
+import { SectionImage, PhotoSoon } from "@/components/section-image"
 import { MedicalAesthetics } from "@/components/medical-aesthetics"
 
 // Copy from Diana's draft: Our Services EN (webpage2 p.6) / Nuestros servicios ES (webpage1 p.4),
@@ -20,6 +20,7 @@ type Service = {
   enDesc: string
   esDesc: string
   link?: { href: string; en: string; es: string }
+  photo?: { src: string; en: string; es: string }
 }
 const services: Service[] = [
   {
@@ -30,6 +31,11 @@ const services: Service[] = [
       "Routine visits give us an opportunity to review your health, discuss recommended screenings and vaccines, and identify steps that may help reduce future health risks.",
     esDesc:
       "Las consultas de rutina nos permiten revisar su salud, conversar sobre las pruebas de detección y vacunas recomendadas, e identificar medidas que pueden ayudar a reducir riesgos futuros.",
+    photo: {
+      src: "/images/events/event-05-640.webp",
+      en: "Staff member assisting a visitor at a Desert Oasis Healthcare mobile health event",
+      es: "Miembro del personal ayudando a un visitante en un evento de salud móvil de Desert Oasis Healthcare",
+    },
   },
   {
     icon: Heart,
@@ -48,6 +54,11 @@ const services: Service[] = [
       "When a new health concern arises, our office can help you determine the next step. Call to discuss appointment availability.",
     esDesc:
       "Si presenta una nueva inquietud de salud, nuestra oficina puede ayudarle a determinar el siguiente paso. Llame para consultar la disponibilidad de citas.",
+    photo: {
+      src: "/images/dr-hands-800.webp",
+      en: "A doctor holding a patient's hands",
+      es: "Un médico sosteniendo las manos de una paciente",
+    },
   },
   {
     icon: Users,
@@ -57,6 +68,11 @@ const services: Service[] = [
       "We consider the needs that can come with aging, including medication management, changes in memory or mobility, and maintaining independence. When appropriate and with your permission, we involve family members or caregivers in your care.",
     esDesc:
       "Tomamos en cuenta las necesidades que pueden surgir con la edad, como el manejo de medicamentos, los cambios en la memoria o movilidad y la conservación de la independencia. Cuando corresponde y con su autorización, involucramos a familiares o cuidadores en su atención.",
+    photo: {
+      src: "/images/holding-hands-800.webp",
+      en: "Holding an older adult's hand",
+      es: "Sosteniendo la mano de un adulto mayor",
+    },
   },
   {
     icon: Network,
@@ -106,27 +122,6 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Photos (Diana's Dec 7 photos plus a cleared DOHC mobile health event photo, Dec 8) */}
-      <section className="bg-background">
-        <div className="mx-auto grid max-w-6xl gap-4 px-4 pt-14 sm:grid-cols-3 md:pt-20">
-          <SectionImage
-            src="/images/dr-hands-800.webp"
-            alt={t("A doctor holding a patient's hands", "Un médico sosteniendo las manos de una paciente")}
-            aspect="aspect-[4/3]"
-          />
-          <SectionImage
-            src="/images/holding-hands-800.webp"
-            alt={t("Holding an older adult's hand", "Sosteniendo la mano de un adulto mayor")}
-            aspect="aspect-[4/3]"
-          />
-          <SectionImage
-            src="/images/events/event-05-640.webp"
-            alt={t("Staff member assisting a visitor at a Desert Oasis Healthcare mobile health event", "Miembro del personal ayudando a un visitante en un evento de salud móvil de Desert Oasis Healthcare")}
-            aspect="aspect-[4/3]"
-          />
-        </div>
-      </section>
-
       {/* Services */}
       <section className="bg-background">
         <div className="mx-auto max-w-6xl px-4 py-14 md:py-20">
@@ -134,6 +129,12 @@ export default function ServicesPage() {
             {services.map((service) => (
               <Card key={service.enTitle} className="border-0 shadow-sm">
                 <CardContent className="flex flex-col gap-3 p-6">
+                  {/* Dec 10 (Diana): each photo sits above its own service. Services without a photo yet get a neutral placeholder. */}
+                  {service.photo ? (
+                    <SectionImage src={service.photo.src} alt={t(service.photo.en, service.photo.es)} aspect="aspect-[4/3]" sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 100vw" />
+                  ) : (
+                    <PhotoSoon aspect="aspect-[4/3]" />
+                  )}
                   <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-brand-teal/10">
                     <service.icon className="h-6 w-6 text-brand-teal" aria-hidden="true" />
                   </div>

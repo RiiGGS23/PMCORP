@@ -57,3 +57,19 @@ export function SectionImage({
     </figure>
   )
 }
+
+// Neutral "Photo coming soon" slot. Same look as the staff-card placeholder on About
+// (dashed border, soft secondary background). Not a review-only amber box.
+export function PhotoSoon({ aspect = "aspect-[4/3]", className = "", labelEn, labelEs }: { aspect?: string; className?: string; labelEn?: string; labelEs?: string }) {
+  const { t } = useLanguage()
+  return (
+    <div
+      className={`flex ${aspect} w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border bg-secondary text-muted-foreground ${className}`}
+    >
+      <ImageOff className="h-9 w-9" aria-hidden="true" />
+      <span className="text-xs font-semibold uppercase tracking-wide">
+        {t(labelEn ?? "Photo coming soon", labelEs ?? "Foto próximamente")}
+      </span>
+    </div>
+  )
+}

@@ -31,11 +31,12 @@ export default function DoctorPage() {
       {/* Doctor Profile */}
       <section className="bg-background">
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-10 px-4 py-16 md:flex-row md:py-20">
-          {/* Dec 7: Diana's standing photo of the doctor (exam room) replaces the photo with William. */}
+          {/* Dec 10 (Diana): the Doctor-with-patient photo (brown/orange wall) replaces the portrait here;
+              it was the first photo in the homepage Meet Dr. Paredes section and is no longer used there. */}
           <div className="relative aspect-[3/4] w-full max-w-sm overflow-hidden rounded-xl shadow-lg">
             <Image
-              src="/images/dr-paredes-portrait-1000.webp"
-              alt={t("Dr. Gustavo Paredes in his white coat", "El Dr. Gustavo Paredes con su bata blanca")}
+              src="/images/dr-paredes-with-patient-1000.webp"
+              alt={t("Dr. Gustavo Paredes with a patient", "El Dr. Gustavo Paredes con un paciente")}
               fill
               sizes="(min-width: 768px) 384px, 100vw"
               className="object-cover"

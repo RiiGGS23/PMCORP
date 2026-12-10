@@ -196,21 +196,15 @@ export default function HomePage() {
           is an open conflict awaiting his decision). */}
       <section className="bg-secondary">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-10 px-4 py-14 md:flex-row md:py-20">
-          <div className="flex w-full flex-1 gap-4">
-            <div className="relative aspect-[3/4] w-1/2 overflow-hidden rounded-xl shadow-lg">
+          {/* Dec 10 (Diana): the Doctor-with-patient photo moved to the Our Doctor page. One portrait here,
+              so the same image never shows twice in this section. */}
+          <div className="flex w-full flex-1 justify-center">
+            <div className="relative aspect-[3/4] w-full max-w-xs overflow-hidden rounded-xl shadow-lg sm:max-w-sm">
               <Image
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Doctor%20with%20elderly%20female.png-mcdYejRgHD8meVgnbGPNCkvW6GOlzm.jpeg"
-                alt={t("Dr. Paredes examining a patient", "El Dr. Paredes examinando a una paciente")}
-                fill
-                className="object-cover"
-              />
-            </div>
-            <div className="relative mt-8 aspect-[3/4] w-1/2 overflow-hidden rounded-xl shadow-lg">
-              <Image
-                src="/images/dr-paredes-portrait-600.webp"
+                src="/images/dr-paredes-portrait-1000.webp"
                 alt={t("Dr. Gustavo Paredes, M.D.", "El Dr. Gustavo Paredes")}
                 fill
-                sizes="(min-width: 768px) 25vw, 50vw"
+                sizes="(min-width: 768px) 384px, 320px"
                 className="object-cover"
                 style={{ objectPosition: "center 15%" }}
               />

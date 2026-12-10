@@ -7,7 +7,7 @@ import { useLanguage } from "@/lib/language-context"
 import { SITE } from "@/lib/site"
 import { Button } from "@/components/ui/button"
 import { ReviewPlaceholder } from "@/components/review-placeholder"
-import { SectionImage } from "@/components/section-image"
+import { SectionImage, PhotoSoon } from "@/components/section-image"
 
 // Copy from Diana's draft: About Us EN (webpage2 p.7) / Conózcanos ES (webpage1 p.3),
 // with her markup applied (Corporation, no "A.", English/Spanish line struck).
@@ -25,12 +25,22 @@ const TEAM: TeamMember[] = [
     titleEs: "Programación de citas/Recepción",
     photo: "/images/staff/staff-diana-fuentes-600.webp",
   },
-  { name: "Joel Magaña", titleEn: "Scheduler/Receptionist", titleEs: "Programación de citas/Recepción" },
+  {
+    name: "Joel Magaña",
+    titleEn: "Scheduler/Receptionist",
+    titleEs: "Programación de citas/Recepción",
+    photo: "/images/staff/staff-joel-magana-600.webp",
+  },
   { name: "Leticia Arellano", titleEn: "CMA", titleEs: "CMA", photo: "/images/staff/staff-leticia-arellano-600.webp" },
   { name: "Cecilia García" },
   { name: "Carolina Arriaga", titleEn: "CMA", titleEs: "CMA", photo: "/images/staff/staff-carolina-arriaga-600.webp" },
   { name: "Elizabeth Vargas", titleEn: "CMA", titleEs: "CMA", photo: "/images/staff/staff-elizabeth-vargas-600.webp" },
-  { name: "Jazmin Román", titleEn: "MA", titleEs: "MA" },
+  {
+    name: "Jazmin Román",
+    titleEn: "MA",
+    titleEs: "Asistente médica",
+    photo: "/images/staff/staff-jazmin-roman-600.webp",
+  },
 ]
 
 export default function AboutPage() {
@@ -170,8 +180,15 @@ export default function AboutPage() {
           </p>
           <ReviewPlaceholder
             className="mt-6"
-            en="Still pending: photos for Stephanie Montalvo, Idalia Corral, Joel Magaña and Jazmin Román, and titles for Diana Paredes and Cecilia García."
-            es="Pendiente: fotos de Stephanie Montalvo, Idalia Corral, Joel Magaña y Jazmin Román, y los cargos de Diana Paredes y Cecilia García."
+            en="Still pending: photos for Stephanie Montalvo and Idalia Corral, and titles for Diana Paredes and Cecilia García."
+            es="Pendiente: fotos de Stephanie Montalvo e Idalia Corral, y los cargos de Diana Paredes y Cecilia García."
+          />
+          {/* Dec 10 (Diana: "add team pic"): slot only. The group photo has not been sent yet. */}
+          <PhotoSoon
+            className="mt-6"
+            aspect="aspect-[16/9] md:aspect-[21/8]"
+            labelEn="Team photo coming soon"
+            labelEs="Foto del equipo próximamente"
           />
           <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {TEAM.map((m) => (

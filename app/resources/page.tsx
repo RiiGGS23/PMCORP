@@ -175,6 +175,56 @@ export default function ResourcesPage() {
             <p data-review-placeholder="true" className="mt-3 text-sm italic text-muted-foreground">
               {t("One more sentence is coming for this section.", "Pronto se agregará una oración más a esta sección.")}
             </p>
+
+            {/* Dec 10 (Diana): DOHC's ANGELA flyer. DOHC's own material, shown as provided. The
+                sample patient and doctor on the flyer (Robert, Dr. Neil Armstrong, 555 number)
+                are placeholders from DOHC's mock-up, not real people. The PDF has English (p.1)
+                and Spanish (p.2) pages. */}
+            <div id="angela-referral-flyer" className="mt-6 flex flex-col gap-4 rounded-lg border border-border bg-secondary p-5 sm:flex-row sm:items-start">
+              <a
+                href="/docs/dohc-angela-virtual-referral-coordinator.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mx-auto block w-40 shrink-0 overflow-hidden rounded-md border border-border bg-white shadow-sm sm:mx-0"
+              >
+                <img
+                  src={t("/images/dohc-angela-flyer-en-600.webp", "/images/dohc-angela-flyer-es-600.webp")}
+                  alt={t(
+                    "Thumbnail of DOHC's flyer: Meet ANGELA, your Virtual Referral Coordinator",
+                    "Vista previa del folleto de DOHC: Conoce a ANGELA, tu Coordinadora de Referidos"
+                  )}
+                  width={600}
+                  height={776}
+                  loading="lazy"
+                  className="h-auto w-full"
+                />
+              </a>
+              <div className="flex flex-col gap-2">
+                <p className="text-xs font-bold uppercase tracking-wider text-brand-teal">
+                  {t("From Desert Oasis Healthcare (DOHC)", "De Desert Oasis Healthcare (DOHC)")}
+                </p>
+                <h3 className="font-bold text-brand-navy">
+                  {t("Meet ANGELA, your Virtual Referral Coordinator", "Conozca a ANGELA, su Coordinadora de Referidos")}
+                </h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  {t(
+                    "This flyer is provided by DOHC. It explains how ANGELA will text or email you to help schedule a specialist appointment after your referral is approved. The example names and phone number on the flyer are samples.",
+                    "Este folleto es de DOHC. Explica cómo ANGELA le enviará un mensaje de texto o correo electrónico para ayudarle a programar su cita con el especialista una vez aprobada su referencia. Los nombres y el número de teléfono de ejemplo del folleto son solo muestras."
+                  )}
+                </p>
+                <a
+                  href="/docs/dohc-angela-virtual-referral-coordinator.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  download
+                  className="inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-brand-navy underline underline-offset-4 hover:text-brand-teal"
+                >
+                  <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  {t("View or download the DOHC flyer (PDF)", "Ver o descargar el folleto de DOHC (PDF)")}
+                  <span className="sr-only">{t("(opens in a new tab)", "(se abre en una pestaña nueva)")}</span>
+                </a>
+              </div>
+            </div>
           </Block>
 
           {/* Additional resources: image left */}

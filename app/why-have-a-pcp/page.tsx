@@ -70,8 +70,9 @@ export default function WhyHaveAPcpPage() {
           </div>
           <div className="order-1 w-full md:order-2 md:w-5/12">
             <SectionImage
-              src="/images/events/event-01-640.webp"
-              alt={t("Staff member assisting a visitor at a Desert Oasis Healthcare mobile health event", "Miembro del personal ayudando a un visitante en un evento de salud móvil de Desert Oasis Healthcare")}
+              src="/images/stock/istock-comp-2202195092.webp"
+              stockComp
+              alt={t("A doctor holding a patient's chart while talking with an older patient", "Un médico con el expediente de un paciente en la mano conversando con una paciente mayor")}
             />
           </div>
           </div>
@@ -114,8 +115,9 @@ export default function WhyHaveAPcpPage() {
             </div>
             <div className="w-full md:w-5/12">
               <SectionImage
-                src="/images/events/event-09-640.webp"
-                alt={t("Staff member assisting a visitor at a Desert Oasis Healthcare mobile health event", "Miembro del personal ayudando a un visitante en un evento de salud móvil de Desert Oasis Healthcare")}
+                src="/images/stock/istock-comp-517234226.webp"
+                stockComp
+                alt={t("A smiling senior woman", "Una mujer mayor sonriendo")}
               />
             </div>
           </div>
