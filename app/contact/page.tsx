@@ -45,6 +45,25 @@ export default function ContactPage() {
       {/* Contact Info Cards */}
       <section className="bg-background">
         <div className="mx-auto max-w-7xl px-4 py-16 md:py-20">
+          {/* Dec 11 follow-up (Gustavo): photo moved directly under the title banner, above the contact cards.
+              Dec 11 (Diana): front-desk photo. 4226x2976 source, WebP 800/1600, EXIF/ICC stripped, no crop. */}
+          <figure className="mx-auto mb-12 max-w-3xl overflow-hidden rounded-xl shadow-md">
+            <img
+              src="/images/contact-front-desk-1600.webp"
+              srcSet="/images/contact-front-desk-800.webp 800w, /images/contact-front-desk-1600.webp 1600w"
+              sizes="(min-width: 768px) 768px, 100vw"
+              width={1600}
+              height={1127}
+              loading="lazy"
+              decoding="async"
+              alt={t(
+                "The front desk at Paredes Medical Corporation, with two team members at the reception counter",
+                "La recepción de Paredes Medical Corporation, con dos miembros del equipo en el mostrador"
+              )}
+              className="h-auto w-full"
+            />
+          </figure>
+
           <div className="mb-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             <Card className="border-0 shadow-sm">
               <CardContent className="flex flex-col items-center gap-3 p-6 text-center">
@@ -102,23 +121,6 @@ export default function ContactPage() {
             </Card>
           </div>
 
-          {/* Dec 11 (Diana): front-desk photo. 4226x2976 source, WebP 800/1600, EXIF/ICC stripped, no crop. */}
-          <figure className="mx-auto mb-12 max-w-3xl overflow-hidden rounded-xl shadow-md">
-            <img
-              src="/images/contact-front-desk-1600.webp"
-              srcSet="/images/contact-front-desk-800.webp 800w, /images/contact-front-desk-1600.webp 1600w"
-              sizes="(min-width: 768px) 768px, 100vw"
-              width={1600}
-              height={1127}
-              loading="lazy"
-              decoding="async"
-              alt={t(
-                "The front desk at Paredes Medical Corporation, with two team members at the reception counter",
-                "La recepción de Paredes Medical Corporation, con dos miembros del equipo en el mostrador"
-              )}
-              className="h-auto w-full"
-            />
-          </figure>
 
           {/* Map */}
           <div className="flex flex-col gap-4">
