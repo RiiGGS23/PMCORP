@@ -9,6 +9,7 @@ import { SectionImage } from "@/components/section-image"
 import { MediaVideos } from "@/components/media-videos"
 import { DohcLogo } from "@/components/dohc-logo"
 import { TikTokIcon } from "@/components/tiktok-icon"
+import { EducationalFlyers } from "@/components/educational-flyers"
 
 // Copy from Diana's draft: Patient Resources EN (webpage2 p.3) / Recursos para pacientes ES
 // (webpage1 p.7), plus her Dec 7 2026 email: New Patient Forms download line (her 4 blank
@@ -32,8 +33,7 @@ const additionalResources: Resource[] = [
   {
     en: "Educational Flyers",
     es: "Folletos educativos",
-    pendingEn: "flyer images coming from Diana",
-    pendingEs: "Diana enviará las imágenes de los folletos",
+    href: "#educational-flyers",
   },
   { en: "Desert Oasis Healthcare (DOHC) main page", es: "Página principal de Desert Oasis Healthcare (DOHC)", href: "https://www.mydohc.com/", external: true },
 ]
@@ -328,6 +328,11 @@ export default function ResourcesPage() {
           </div>
           {/* Dec 10: Viviendo Sano videos (full width, below the Media block) */}
           <MediaVideos />
+
+          {/* Dec 11 (Diana): 13 educational flyers (PDFs), EN/ES pairs grouped */}
+          <div className="mt-12">
+            <EducationalFlyers />
+          </div>
 
           {/* Stay connected: image left */}
           <Block
