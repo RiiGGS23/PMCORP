@@ -7,7 +7,7 @@ import { useLanguage } from "@/lib/language-context"
 import { SITE } from "@/lib/site"
 import { Button } from "@/components/ui/button"
 import { ReviewPlaceholder } from "@/components/review-placeholder"
-import { SectionImage, PhotoSoon } from "@/components/section-image"
+import { SectionImage } from "@/components/section-image"
 
 // Copy from Diana's draft: About Us EN (webpage2 p.7) / Conózcanos ES (webpage1 p.3),
 // with her markup applied (Corporation, no "A.", English/Spanish line struck).
@@ -183,13 +183,18 @@ export default function AboutPage() {
             en="Still pending: photos for Stephanie Montalvo and Idalia Corral, and titles for Diana Paredes and Cecilia García."
             es="Pendiente: fotos de Stephanie Montalvo e Idalia Corral, y los cargos de Diana Paredes y Cecilia García."
           />
-          {/* Dec 10 (Diana: "add team pic"): slot only. The group photo has not been sent yet. */}
-          <PhotoSoon
-            className="mt-6"
-            aspect="aspect-[16/9] md:aspect-[21/8]"
-            labelEn="Team photo coming soon"
-            labelEs="Foto del equipo próximamente"
-          />
+          {/* Dec 10 (Diana: "add team pic"): team photo supplied by Diana, Dec 10. Natural aspect (2933x2292),
+              no crop, so everyone stays in frame at every width. webp 800/1400/2000, EXIF stripped. */}
+          <div className="mt-6 overflow-hidden rounded-xl shadow-sm">
+            <Image
+              src="/images/staff/team-photo-2000.webp"
+              alt={t("The Paredes Medical team with Dr. Paredes", "El equipo de Paredes Medical con el Dr. Paredes")}
+              width={2933}
+              height={2292}
+              sizes="(min-width: 1152px) 1120px, 100vw"
+              className="h-auto w-full"
+            />
+          </div>
           <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {TEAM.map((m) => (
               <li key={m.name} className="flex flex-col gap-2">
