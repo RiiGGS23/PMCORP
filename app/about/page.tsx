@@ -17,7 +17,12 @@ import { PhotoReel } from "@/components/photo-reel"
 // (Diana Paredes) stay pending; people without photos get a neutral placeholder.
 type TeamMember = { name: string; titleEn?: string; titleEs?: string; photo?: string }
 const TEAM: TeamMember[] = [
-  { name: "Stephanie Montalvo", titleEn: "FNP-C, Nurse Practitioner", titleEs: "FNP-C, Enfermera practicante" },
+  {
+    name: "Stephanie Montalvo",
+    titleEn: "FNP-C, Nurse Practitioner",
+    titleEs: "FNP-C, Enfermera practicante",
+    photo: "/images/staff/staff-stephanie-montalvo-600.webp",
+  },
   { name: "Diana Paredes" },
   {
     name: "Idalia Corral",
@@ -188,8 +193,8 @@ export default function AboutPage() {
           </p>
           <ReviewPlaceholder
             className="mt-6"
-            en="Still pending: a photo for Stephanie Montalvo, and a title for Diana Paredes."
-            es="Pendiente: una foto de Stephanie Montalvo, y el cargo de Diana Paredes."
+            en="Still pending: a title for Diana Paredes."
+            es="Pendiente: el cargo de Diana Paredes."
           />
           {/* Dec 10 (Diana: "add team pic"): team photo supplied by Diana, Dec 10. Natural aspect (2933x2292),
               no crop, so everyone stays in frame at every width. webp 800/1400/2000, EXIF stripped. */}
