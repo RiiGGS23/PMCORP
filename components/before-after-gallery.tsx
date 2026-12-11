@@ -68,13 +68,26 @@ const ITEMS: Item[] = [
   },
 ]
 
-function Half({ shot, label, alt }: { shot: Shot; label: string; alt: string }) {
+type Layout = "side" | "stack" | "responsive"
+
+// Dec 10 2026 follow-up: larger photos. 1-up cards; each card is capped at the native pixel width of its
+// crops so the photos are never upscaled (the crops are already at the originals' full resolution).
+function Half({
+  shot,
+  label,
+  alt,
+  sizes,
+  maxW,
+}: { shot: Shot; label: string; alt: string; sizes?: string; maxW?: number }) {
   return (
-    <div className="relative self-center overflow-hidden rounded-lg">
+    <div
+      className="relative mx-auto w-full overflow-hidden rounded-lg"
+      style={maxW ? { maxWidth: maxW } : undefined}
+    >
       <img
         src={shot.src}
         srcSet={shot.srcSet}
-        sizes={shot.srcSet ? "(min-width: 768px) 180px, 45vw" : undefined}
+        sizes={shot.srcSet ? sizes : undefined}
         width={shot.w}
         height={shot.h}
         alt={alt}
@@ -89,6 +102,13 @@ function Half({ shot, label, alt }: { shot: Shot; label: string; alt: string }) 
   )
 }
 
+const LAYOUT: Record<string, { layout: Layout; cardMax: number; sizes?: string }> = {
+  // Side by side from 640px up (each half up to 472/460 px); stacked on phones, capped at 460 px.
+  "crows-feet": { layout: "responsive", cardMax: 964 },
+  "forehead-lines": { layout: "stack", cardMax: 704, sizes: "(min-width: 736px) 672px, calc(100vw - 64px)" },
+  "wrinkle-transformation": { layout: "stack", cardMax: 560, sizes: "(min-width: 592px) 528px, calc(100vw - 64px)" },
+}
+
 export function BeforeAfterGallery() {
   const { t } = useLanguage()
   return (
@@ -97,17 +117,41 @@ export function BeforeAfterGallery() {
         <h2 id="before-after-title" className="text-3xl font-bold text-[var(--pma-rose-deep)]">
           {t("Before & After", "Antes y Después")}
         </h2>
-        <ul className="mt-6 grid gap-6 md:grid-cols-3">
-          {ITEMS.map((it) => (
-            <li key={it.key} className="flex flex-col gap-3 rounded-xl border-2 border-[var(--pma-peach)] bg-white p-4">
-              <div className="grid grid-cols-2 items-center gap-2" role="group" aria-label={t(it.altEn, it.altEs)}>
-                {/* Each half carries the pair description so screen readers hear the treated area once per photo. */}
-                <Half shot={it.before} label={t("Before", "Antes")} alt={t(it.altEn, it.altEs)} />
-                <Half shot={it.after} label={t("After", "Después")} alt={t(it.altEn, it.altEs)} />
-              </div>
-              <h3 className="text-center text-lg font-bold text-[var(--pma-rose-deep)]">{t(it.en, it.es)}</h3>
-            </li>
-          ))}
+        <ul className="mt-6 flex flex-col items-center gap-6">
+          {ITEMS.map((it) => {
+            const L = LAYOUT[it.key]
+            const responsive = L.layout === "responsive"
+            const pairClass = responsive
+              ? "flex flex-col items-center gap-3 sm:grid sm:grid-cols-2 sm:items-start sm:gap-2"
+              : "flex flex-col gap-3"
+            return (
+              <li
+                key={it.key}
+                className="flex w-full flex-col gap-3 rounded-xl border-2 border-[var(--pma-peach)] bg-white p-4"
+                style={{ maxWidth: L.cardMax }}
+              >
+                <div className={pairClass} role="group" aria-label={t(it.altEn, it.altEs)}>
+                  {/* Each half carries the pair description so screen readers hear the treated area once per photo. */}
+                  {responsive ? (
+                    <>
+                      <div className="mx-auto w-full max-w-[460px] sm:max-w-none">
+                        <Half shot={it.before} label={t("Before", "Antes")} alt={t(it.altEn, it.altEs)} />
+                      </div>
+                      <div className="mx-auto w-full max-w-[460px] sm:max-w-none">
+                        <Half shot={it.after} label={t("After", "Después")} alt={t(it.altEn, it.altEs)} />
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <Half shot={it.before} label={t("Before", "Antes")} alt={t(it.altEn, it.altEs)} sizes={L.sizes} />
+                      <Half shot={it.after} label={t("After", "Después")} alt={t(it.altEn, it.altEs)} sizes={L.sizes} />
+                    </>
+                  )}
+                </div>
+                <h3 className="text-center text-lg font-bold text-[var(--pma-rose-deep)]">{t(it.en, it.es)}</h3>
+              </li>
+            )
+          })}
         </ul>
         <p className="mt-6 text-center text-sm italic text-[var(--pma-ink)]">
           {t("Individual results may vary.", "Los resultados individuales pueden variar.")}
