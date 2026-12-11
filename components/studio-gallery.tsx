@@ -40,12 +40,12 @@ const PHOTOS: Photo[] = [
     altEs: "Una sala de tratamiento con una silla reclinable y un estante con productos para el cuidado de la piel",
   },
   {
-    src: "/images/aesthetics/studio-room-wide-960.webp",
-    w: 960,
-    h: 720,
-    pos: "100% 50%",
-    altEn: "A treatment room with a reclining chair, cabinets and a shelf of skin-care products",
-    altEs: "Una sala de tratamiento con una silla reclinable, gabinetes y un estante con productos para el cuidado de la piel",
+    src: "/images/aesthetics/studio-microneedling-720.webp",
+    w: 720,
+    h: 856,
+    pos: "50% 0%",
+    altEn: "Dr. Paredes performing a microneedling facial treatment in the aesthetics studio",
+    altEs: "El Dr. Paredes realizando un tratamiento facial de microneedling en el estudio de estética",
   },
 ]
 

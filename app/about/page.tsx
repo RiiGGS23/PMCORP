@@ -8,6 +8,7 @@ import { SITE } from "@/lib/site"
 import { Button } from "@/components/ui/button"
 import { ReviewPlaceholder } from "@/components/review-placeholder"
 import { SectionImage } from "@/components/section-image"
+import { PhotoReel } from "@/components/photo-reel"
 
 // Copy from Diana's draft: About Us EN (webpage2 p.7) / Conózcanos ES (webpage1 p.3),
 // with her markup applied (Corporation, no "A.", English/Spanish line struck).
@@ -92,8 +93,10 @@ export default function AboutPage() {
           </div>
           <div className="w-full md:w-5/12">
             <SectionImage
-              src="/images/events/event-07-640.webp"
-              alt={t("Staff member assisting a visitor at a Desert Oasis Healthcare mobile health event", "Miembro del personal ayudando a un visitante en un evento de salud móvil de Desert Oasis Healthcare")}
+              src="/images/about-personal-care-1000.webp"
+              aspect="aspect-[5/6]"
+              className="mx-auto max-w-md"
+              alt={t("Dr. Paredes smiling beside an older patient seated next to a walker and a gift basket in an exam room", "El Dr. Paredes sonriendo junto a una paciente mayor sentada al lado de un andador y una canasta de regalo en un consultorio")}
             />
           </div>
         </div>
@@ -237,6 +240,8 @@ export default function AboutPage() {
           </p>
         </div>
       </section>
+
+      <PhotoReel />
 
       {/* CTA */}
       <section className="bg-brand-teal">

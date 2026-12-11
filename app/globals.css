@@ -117,3 +117,21 @@ html {
   --pma-blush: #FFF5F3; /* derived: very light peach, page background */
   --pma-blush-2: #FFE4DF; /* derived: light peach, alternate sections */
 }
+
+/* Community, Events & Friends photo reel (About) */
+@keyframes photo-reel-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.photo-reel-track {
+  animation: photo-reel-scroll 90s linear infinite;
+  will-change: transform;
+}
+.photo-reel:hover .photo-reel-track,
+.photo-reel:focus-within .photo-reel-track,
+.photo-reel[data-paused="true"] .photo-reel-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-reel-track { animation: none; }
+}
