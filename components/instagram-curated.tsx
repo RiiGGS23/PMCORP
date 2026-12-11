@@ -173,19 +173,6 @@ export function InstagramCurated() {
               </a>
             </Button>
           </div>
-          {posts.length > 0 && (
-            <p className="text-sm text-muted-foreground">
-              {posts.length === 1
-                ? t(
-                    "A selected past Instagram post. Updated manually; this is not a live feed.",
-                    "Una publicación anterior seleccionada de Instagram. Se actualiza manualmente; no es una sección en vivo."
-                  )
-                : t(
-                    "Selected past Instagram posts. Updated manually; this is not a live feed.",
-                    "Publicaciones anteriores seleccionadas de Instagram. Se actualiza manualmente; no es una sección en vivo."
-                  )}
-            </p>
-          )}
         </div>
 
         {posts.length === 0 ? (
