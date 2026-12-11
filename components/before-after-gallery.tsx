@@ -70,7 +70,7 @@ const ITEMS: Item[] = [
 
 function Half({ shot, label, alt }: { shot: Shot; label: string; alt: string }) {
   return (
-    <div className="relative overflow-hidden rounded-lg bg-[var(--pma-blush)]">
+    <div className="relative self-center overflow-hidden rounded-lg">
       <img
         src={shot.src}
         srcSet={shot.srcSet}
@@ -80,7 +80,7 @@ function Half({ shot, label, alt }: { shot: Shot; label: string; alt: string }) 
         alt={alt}
         loading="lazy"
         decoding="async"
-        className="aspect-[4/3] h-auto w-full object-contain"
+        className="h-auto w-full"
       />
       <span className="absolute left-2 top-2 rounded-full bg-[var(--pma-rose-deep)] px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-white">
         {label}
@@ -100,7 +100,7 @@ export function BeforeAfterGallery() {
         <ul className="mt-6 grid gap-6 md:grid-cols-3">
           {ITEMS.map((it) => (
             <li key={it.key} className="flex flex-col gap-3 rounded-xl border-2 border-[var(--pma-peach)] bg-white p-4">
-              <div className="grid grid-cols-2 gap-2" role="group" aria-label={t(it.altEn, it.altEs)}>
+              <div className="grid grid-cols-2 items-center gap-2" role="group" aria-label={t(it.altEn, it.altEs)}>
                 {/* Each half carries the pair description so screen readers hear the treated area once per photo. */}
                 <Half shot={it.before} label={t("Before", "Antes")} alt={t(it.altEn, it.altEs)} />
                 <Half shot={it.after} label={t("After", "Después")} alt={t(it.altEn, it.altEs)} />
