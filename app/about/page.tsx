@@ -14,7 +14,7 @@ import { PhotoReel } from "@/components/photo-reel"
 // with her markup applied (Corporation, no "A.", English/Spanish line struck).
 // Per the Nov 7 relayed decision, About shows only the doctor bio; staff appear as photos.
 // Dec 7 2026 (Diana's emails): team names, titles, photos and display order. Titles not given
-// (Cecilia García, Diana Paredes) stay pending; people without photos get a neutral placeholder.
+// (Diana Paredes) stay pending; people without photos get a neutral placeholder.
 type TeamMember = { name: string; titleEn?: string; titleEs?: string; photo?: string }
 const TEAM: TeamMember[] = [
   { name: "Stephanie Montalvo", titleEn: "FNP-C, Nurse Practitioner", titleEs: "FNP-C, Enfermera practicante" },
@@ -38,7 +38,7 @@ const TEAM: TeamMember[] = [
     photo: "/images/staff/staff-joel-magana-600.webp",
   },
   { name: "Leticia Arellano", titleEn: "CMA", titleEs: "CMA", photo: "/images/staff/staff-leticia-arellano-600.webp" },
-  { name: "Cecilia García" },
+  { name: "Cecilia García", titleEn: "CMA", titleEs: "CMA", photo: "/images/staff/staff-cecilia-garcia-600.webp" },
   { name: "Carolina Arriaga", titleEn: "CMA", titleEs: "CMA", photo: "/images/staff/staff-carolina-arriaga-600.webp" },
   { name: "Elizabeth Vargas", titleEn: "CMA", titleEs: "CMA", photo: "/images/staff/staff-elizabeth-vargas-600.webp" },
   {
@@ -188,8 +188,8 @@ export default function AboutPage() {
           </p>
           <ReviewPlaceholder
             className="mt-6"
-            en="Still pending: a photo for Stephanie Montalvo, and titles for Diana Paredes and Cecilia García."
-            es="Pendiente: una foto de Stephanie Montalvo, y los cargos de Diana Paredes y Cecilia García."
+            en="Still pending: a photo for Stephanie Montalvo, and a title for Diana Paredes."
+            es="Pendiente: una foto de Stephanie Montalvo, y el cargo de Diana Paredes."
           />
           {/* Dec 10 (Diana: "add team pic"): team photo supplied by Diana, Dec 10. Natural aspect (2933x2292),
               no crop, so everyone stays in frame at every width. webp 800/1400/2000, EXIF stripped. */}
