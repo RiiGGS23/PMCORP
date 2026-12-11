@@ -128,9 +128,8 @@ export default function ResourcesPage() {
           <Block
             image={
               <SectionImage
-                src="/images/stock/istock-comp-1183986151.webp"
+                src="/images/stock/istock-1183986151.webp"
                 alt={t("A doctor handing a prescription bottle to a patient", "Un médico entregando un frasco de medicamento a un paciente")}
-                stockComp
               />
             }
           >
@@ -338,9 +337,8 @@ export default function ResourcesPage() {
           <Block
             image={
               <SectionImage
-                src="/images/stock/istock-comp-2096495180.webp"
+                src="/images/stock/istock-2096495180.webp"
                 alt={t("A smiling older woman using her phone", "Una señora mayor sonriente usando su teléfono")}
-                stockComp
               />
             }
           >

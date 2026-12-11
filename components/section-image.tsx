@@ -4,13 +4,11 @@ import Image from "next/image"
 import { ImageOff } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 
-// Review-only image block. `stockComp` marks an iStock watermarked comp image used for
-// layout review only; Diana licenses the final image herself (no license bought by us).
+// Section image block (photos, including the licensed iStock images).
 // `pendingEn/pendingEs` renders a neutral placeholder instead of a photo.
 export function SectionImage({
   src,
   alt,
-  stockComp = false,
   pendingEn,
   pendingEs,
   className = "",
@@ -20,7 +18,6 @@ export function SectionImage({
 }: {
   src?: string
   alt?: string
-  stockComp?: boolean
   pendingEn?: string
   pendingEs?: string
   className?: string
@@ -46,14 +43,6 @@ export function SectionImage({
   return (
     <figure className={`relative ${aspect} w-full overflow-hidden rounded-xl shadow-lg ${className}`}>
       <Image src={src} alt={alt ?? ""} fill sizes={sizes} className="object-cover" style={{ objectPosition }} />
-      {stockComp && (
-        <figcaption
-          data-review-placeholder="true"
-          className="absolute bottom-2 left-2 rounded bg-black/65 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white"
-        >
-          {t("Preview stock image (not licensed yet)", "Imagen de muestra (sin licencia aún)")}
-        </figcaption>
-      )}
     </figure>
   )
 }

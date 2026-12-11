@@ -34,9 +34,8 @@ export function MedicalAesthetics() {
     <div className="flex flex-col gap-8 md:flex-row md:items-start">
       <div className="w-full md:w-5/12">
         <SectionImage
-          src="/images/stock/istock-comp-2117804006.webp"
+          src="/images/stock/istock-2117804006.webp"
           alt={t("A consultation at an aesthetics office", "Una consulta en un consultorio de estética")}
-          stockComp
         />
       </div>
       <div className="flex flex-1 flex-col gap-4">

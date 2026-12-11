@@ -70,8 +70,7 @@ export default function WhyHaveAPcpPage() {
           </div>
           <div className="order-1 w-full md:order-2 md:w-5/12">
             <SectionImage
-              src="/images/stock/istock-comp-2202195092.webp"
-              stockComp
+              src="/images/stock/istock-2202195092.webp"
               alt={t("A doctor holding a patient's chart while talking with an older patient", "Un médico con el expediente de un paciente en la mano conversando con una paciente mayor")}
             />
           </div>
@@ -116,8 +115,7 @@ export default function WhyHaveAPcpPage() {
             {/* Dec 11 (Diana): on phones the photo sits above the "Why Come In When You Feel Well?" heading. */}
             <div className="order-first w-full md:order-none md:w-5/12">
               <SectionImage
-                src="/images/stock/istock-comp-517234226.webp"
-                stockComp
+                src="/images/stock/istock-517234226.webp"
                 alt={t("A smiling senior woman", "Una mujer mayor sonriendo")}
               />
             </div>
