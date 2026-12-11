@@ -40,8 +40,8 @@ export function DohcAssistance({ id }: { id?: string }) {
 
         <div className="grid gap-6 md:grid-cols-2">
           <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-6 shadow-sm">
-            <div className="flex items-start justify-between gap-3">
-              <p className="text-xs font-bold uppercase tracking-wider text-brand-teal">DOHC</p>
+            {/* Dec 10: the redundant "DOHC" text label next to the logo was removed. */}
+            <div className="flex justify-end">
               <DohcLogo />
             </div>
             <h3 className="text-xl font-bold text-brand-navy">
@@ -69,8 +69,8 @@ export function DohcAssistance({ id }: { id?: string }) {
           </div>
 
           <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-6 shadow-sm">
-            <div className="flex items-start justify-between gap-3">
-              <p className="text-xs font-bold uppercase tracking-wider text-brand-teal">DOHC</p>
+            {/* Dec 10: the redundant "DOHC" text label next to the logo was removed. */}
+            <div className="flex justify-end">
               <DohcLogo />
             </div>
             <h3 className="flex items-center gap-2 text-xl font-bold text-brand-navy">

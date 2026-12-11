@@ -5,7 +5,7 @@ import { useLanguage } from "@/lib/language-context"
 import { SITE } from "@/lib/site"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { SectionImage, PhotoSoon } from "@/components/section-image"
+import { SectionImage } from "@/components/section-image"
 import { MedicalAesthetics } from "@/components/medical-aesthetics"
 
 // Copy from Diana's draft: Our Services EN (webpage2 p.6) / Nuestros servicios ES (webpage1 p.4),
@@ -20,7 +20,7 @@ type Service = {
   enDesc: string
   esDesc: string
   link?: { href: string; en: string; es: string }
-  photo?: { src: string; en: string; es: string }
+  photo?: { src: string; en: string; es: string; stockComp?: boolean }
 }
 const services: Service[] = [
   {
@@ -45,6 +45,12 @@ const services: Service[] = [
       "We help patients manage conditions such as diabetes, high blood pressure, high cholesterol, and asthma. Your care may include reviewing medications, monitoring your progress, and discussing practical changes to support your health.",
     esDesc:
       "Ayudamos a los pacientes a controlar enfermedades como la diabetes, la presión arterial alta, el colesterol alto y el asma. Su atención puede incluir la revisión de medicamentos, el seguimiento de su progreso y recomendaciones prácticas para cuidar su salud.",
+    photo: {
+      src: "/images/stock/istock-comp-2161132522.webp",
+      en: "A nurse checking an older man's blood pressure",
+      es: "Una enfermera tomando la presión arterial de un señor mayor",
+      stockComp: true,
+    },
   },
   {
     icon: Stethoscope,
@@ -82,6 +88,12 @@ const services: Service[] = [
       "At Paredes Medical Corporation, we work with your specialists to coordinate your care. Through our affiliation with Desert Oasis Healthcare (DOHC), we help members connect with services such as wound care, stroke and diabetes care, respiratory care and infusion therapy, nutrition counseling, medication assistance, wellness programs and immediate care. DOHC also offers weight management, help quitting tobacco, stress management, health education, and life planning.",
     esDesc:
       "En Paredes Medical Corporation, trabajamos con sus especialistas para coordinar su atención. Gracias a nuestra afiliación con Desert Oasis Healthcare (DOHC), ayudamos a los miembros a acceder a servicios como cuidado de heridas, atención para derrame cerebral y diabetes, atención respiratoria y terapia de infusión, asesoría nutricional, asistencia con medicamentos, programas de bienestar y atención inmediata. DOHC también ofrece control de peso, ayuda para dejar el tabaco, manejo del estrés, educación para la salud y planificación de vida.",
+    photo: {
+      src: "/images/stock/istock-comp-2297405299.webp",
+      en: "A healthcare team working together at a clinic desk, one on the phone",
+      es: "Un equipo de salud trabajando en conjunto en el escritorio de una clínica, una persona al teléfono",
+      stockComp: true,
+    },
   },
   {
     icon: Clock,
@@ -95,6 +107,12 @@ const services: Service[] = [
       href: "https://www.mydohc.com/care-treatment/immediate/",
       en: "Click here for the Immediate Care Clinic nearest you.",
       es: "Haga clic aquí para encontrar la clínica de atención inmediata más cercana.",
+    },
+    photo: {
+      src: "/images/stock/istock-comp-2277436622.webp",
+      en: "A child wearing a wrist brace during a medical visit",
+      es: "Un niño con una muñequera durante una consulta médica",
+      stockComp: true,
     },
   },
 ]
@@ -129,11 +147,10 @@ export default function ServicesPage() {
             {services.map((service) => (
               <Card key={service.enTitle} className="border-0 shadow-sm">
                 <CardContent className="flex flex-col gap-3 p-6">
-                  {/* Dec 10 (Diana): each photo sits above its own service. Services without a photo yet get a neutral placeholder. */}
-                  {service.photo ? (
-                    <SectionImage src={service.photo.src} alt={t(service.photo.en, service.photo.es)} aspect="aspect-[4/3]" sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 100vw" />
-                  ) : (
-                    <PhotoSoon aspect="aspect-[4/3]" />
+                  {/* Dec 10 (Diana): each photo sits above its own service. Dec 10 evening: the three remaining
+                      slots use iStock watermarked comps (unlicensed, pending iStock license). */}
+                  {service.photo && (
+                    <SectionImage src={service.photo.src} alt={t(service.photo.en, service.photo.es)} stockComp={service.photo.stockComp} aspect="aspect-[4/3]" sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 100vw" />
                   )}
                   <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-brand-teal/10">
                     <service.icon className="h-6 w-6 text-brand-teal" aria-hidden="true" />

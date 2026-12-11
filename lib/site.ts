@@ -14,6 +14,8 @@ export const SITE = {
     "https://www.google.com/maps?q=49201+Grapefruit+Blvd+Suite+3,+Coachella,+CA+92236&output=embed",
   instagram: "https://www.instagram.com/paredesmedical",
   instagramHandle: "@paredesmedical",
+  // Facebook page link from Gustavo, Dec 10 2026.
+  facebook: "https://www.facebook.com/profile.php?id=61592304358131",
   yelp: "https://yelp.to/k2DVUqmYws",
 } as const
 

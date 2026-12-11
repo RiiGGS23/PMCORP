@@ -7,6 +7,7 @@ import { SITE, DOHC } from "@/lib/site"
 import { Button } from "@/components/ui/button"
 import { ReviewPlaceholder } from "@/components/review-placeholder"
 import { SectionImage } from "@/components/section-image"
+import { MediaVideos } from "@/components/media-videos"
 
 // Copy from Diana's draft: Patient Resources EN (webpage2 p.3) / Recursos para pacientes ES
 // (webpage1 p.7), plus her Dec 7 2026 email: New Patient Forms download line (her 4 blank
@@ -334,6 +335,8 @@ export default function ResourcesPage() {
               es="Videos del podcast y educativos: Diana enviará el enlace de Dropbox. Los videos se agregarán aquí cuando se reciban."
             />
           </Block>
+          {/* Dec 10: Viviendo Sano videos (full width, below the Media block) */}
+          <MediaVideos />
 
           {/* Stay connected: image left */}
           <Block
@@ -359,19 +362,19 @@ export default function ResourcesPage() {
                   {SITE.instagramHandle}
                 </a>
               </Button>
-              <span
-                data-review-placeholder="true"
-                className="inline-flex min-h-11 items-center rounded-md border-2 border-dashed border-amber-500/70 bg-amber-50 px-4 text-sm font-semibold text-amber-900"
-              >
-                <Facebook className="mr-2 h-4 w-4" aria-hidden="true" />
-                {t("Facebook (link pending)", "Facebook (enlace pendiente)")}
-              </span>
+              <Button asChild variant="outline" className="min-h-11 border-brand-navy text-brand-navy hover:bg-brand-navy/5">
+                <a
+                  href={SITE.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t("Paredes Medical on Facebook (opens in a new tab)", "Paredes Medical en Facebook (se abre en una pestaña nueva)")}
+                >
+                  <Facebook className="mr-2 h-4 w-4" aria-hidden="true" />
+                  Facebook
+                </a>
+              </Button>
             </div>
-            <ReviewPlaceholder
-              className="mt-4"
-              en="Facebook: need the exact public address of the Paredes Medical Corporation Facebook page to link it here."
-              es="Facebook: se necesita la dirección pública exacta de la página de Facebook de Paredes Medical Corporation para enlazarla aquí."
-            />
+
             <p className="mt-4 leading-relaxed text-muted-foreground">
               {t(
                 "For appointments, medication requests, or questions about your care, please call our office. Social media messages are not a channel for medical care.",
