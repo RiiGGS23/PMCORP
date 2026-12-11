@@ -61,9 +61,10 @@ const services: Service[] = [
     esDesc:
       "Si presenta una nueva inquietud de salud, nuestra oficina puede ayudarle a determinar el siguiente paso. Llame para consultar la disponibilidad de citas.",
     photo: {
-      src: "/images/dr-hands-800.webp",
-      en: "A doctor holding a patient's hands",
-      es: "Un médico sosteniendo las manos de una paciente",
+      src: "/images/stock/istock-comp-2156064423.webp",
+      en: "A health care worker listening to an older woman's chest with a stethoscope",
+      es: "Una profesional de la salud escuchando el pecho de una señora mayor con un estetoscopio",
+      stockComp: true,
     },
   },
   {
@@ -75,9 +76,10 @@ const services: Service[] = [
     esDesc:
       "Tomamos en cuenta las necesidades que pueden surgir con la edad, como el manejo de medicamentos, los cambios en la memoria o movilidad y la conservación de la independencia. Cuando corresponde y con su autorización, involucramos a familiares o cuidadores en su atención.",
     photo: {
-      src: "/images/holding-hands-800.webp",
-      en: "Holding an older adult's hand",
-      es: "Sosteniendo la mano de un adulto mayor",
+      src: "/images/stock/istock-comp-2214229139.webp",
+      en: "A comforting hand resting on an older man's hands",
+      es: "Una mano reconfortante sobre las manos de un señor mayor",
+      stockComp: true,
     },
   },
   {
@@ -89,9 +91,9 @@ const services: Service[] = [
     esDesc:
       "En Paredes Medical Corporation, trabajamos con sus especialistas para coordinar su atención. Gracias a nuestra afiliación con Desert Oasis Healthcare (DOHC), ayudamos a los miembros a acceder a servicios como cuidado de heridas, atención para derrame cerebral y diabetes, atención respiratoria y terapia de infusión, asesoría nutricional, asistencia con medicamentos, programas de bienestar y atención inmediata. DOHC también ofrece control de peso, ayuda para dejar el tabaco, manejo del estrés, educación para la salud y planificación de vida.",
     photo: {
-      src: "/images/stock/istock-comp-2297405299.webp",
-      en: "A healthcare team working together at a clinic desk, one on the phone",
-      es: "Un equipo de salud trabajando en conjunto en el escritorio de una clínica, una persona al teléfono",
+      src: "/images/stock/istock-comp-1211231316.webp",
+      en: "A health care provider reviewing a document with a couple at a table",
+      es: "Una profesional de la salud revisando un documento con una pareja en una mesa",
       stockComp: true,
     },
   },
@@ -109,9 +111,9 @@ const services: Service[] = [
       es: "Haga clic aquí para encontrar la clínica de atención inmediata más cercana.",
     },
     photo: {
-      src: "/images/stock/istock-comp-2277436622.webp",
-      en: "A child wearing a wrist brace during a medical visit",
-      es: "Un niño con una muñequera durante una consulta médica",
+      src: "/images/stock/istock-comp-2253639832.webp",
+      en: "A nurse using a pulse oximeter to check a patient's blood oxygen",
+      es: "Una enfermera usando un oxímetro de pulso para medir el oxígeno en la sangre de un paciente",
       stockComp: true,
     },
   },

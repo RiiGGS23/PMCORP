@@ -1,13 +1,14 @@
 "use client"
 
 import type { ReactNode } from "react"
-import { Phone, CheckCircle2, ExternalLink, Instagram, Facebook, FileText, Download, Video } from "lucide-react"
+import { Phone, CheckCircle2, ExternalLink, Instagram, Facebook, FileText, Download } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 import { SITE, DOHC } from "@/lib/site"
 import { Button } from "@/components/ui/button"
-import { ReviewPlaceholder } from "@/components/review-placeholder"
 import { SectionImage } from "@/components/section-image"
 import { MediaVideos } from "@/components/media-videos"
+import { DohcLogo } from "@/components/dohc-logo"
+import { TikTokIcon } from "@/components/tiktok-icon"
 
 // Copy from Diana's draft: Patient Resources EN (webpage2 p.3) / Recursos para pacientes ES
 // (webpage1 p.7), plus her Dec 7 2026 email: New Patient Forms download line (her 4 blank
@@ -201,9 +202,12 @@ export default function ResourcesPage() {
                 />
               </a>
               <div className="flex flex-col gap-2">
-                <p className="text-xs font-bold uppercase tracking-wider text-brand-teal">
-                  {t("From Desert Oasis Healthcare (DOHC)", "De Desert Oasis Healthcare (DOHC)")}
-                </p>
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-xs font-bold uppercase tracking-wider text-brand-teal">
+                    {t("From Desert Oasis Healthcare (DOHC)", "De Desert Oasis Healthcare (DOHC)")}
+                  </p>
+                  <DohcLogo className="h-5 w-auto shrink-0 sm:h-6" />
+                </div>
                 <h3 className="font-bold text-brand-navy">
                   {t("Meet ANGELA, your Virtual Referral Coordinator", "Conozca a ANGELA, su Coordinadora de Referidos")}
                 </h3>
@@ -274,7 +278,11 @@ export default function ResourcesPage() {
             </ul>
 
             <div className="mt-6 rounded-lg border border-border bg-secondary p-5">
-              <h3 className="font-bold text-brand-navy">{t("Desert Oasis Healthcare (DOHC) contact information", "Información de contacto de Desert Oasis Healthcare (DOHC)")}</h3>
+              {/* Dec 11 (Diana): official DOHC logo in the top-right corner of this card. */}
+              <div className="flex items-start justify-between gap-4">
+                <h3 className="font-bold text-brand-navy">{t("Desert Oasis Healthcare (DOHC) contact information", "Información de contacto de Desert Oasis Healthcare (DOHC)")}</h3>
+                <DohcLogo className="mt-0.5 h-6 w-auto shrink-0 sm:h-7" />
+              </div>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 {t(
                   "These are DOHC phone lines, not Paredes Medical Corporation's office line.",
@@ -307,34 +315,17 @@ export default function ResourcesPage() {
             </div>
           </Block>
 
-          {/* Media: podcast videos (links pending) */}
-          <Block
-            id="media"
-            reverse
-            image={
-              <div
-                data-review-placeholder="true"
-                className="flex aspect-video w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-amber-500/70 bg-amber-50 p-4 text-center text-amber-900"
-              >
-                <Video className="h-8 w-8" aria-hidden="true" />
-                <span className="text-sm font-semibold">{t("Podcast videos", "Videos del podcast")}</span>
-                <span className="text-xs">{t("Pending: video links not received yet", "Pendiente: aún no se han recibido los enlaces de los videos")}</span>
-              </div>
-            }
-          >
+          {/* Media. Dec 11 (Diana): the "Podcast videos, pending" card and the Dropbox review note are hidden
+              until the episodes are on YouTube and ready to embed. The three Viviendo Sano videos stay. */}
+          <div id="media" className="mt-12 scroll-mt-24">
             <h2 className={h2}>{t("Media", "Multimedia")}</h2>
             <p className="mt-4 leading-relaxed text-muted-foreground">
               {t(
-                "Watch podcast episodes and educational videos featuring Dr. Paredes.",
-                "Vea episodios del podcast y videos educativos con el Dr. Paredes."
+                "Watch educational videos featuring Dr. Paredes.",
+                "Vea videos educativos con el Dr. Paredes."
               )}
             </p>
-            <ReviewPlaceholder
-              className="mt-4"
-              en="Podcast and educational videos: Diana will send the Dropbox link. Videos will be added here once received."
-              es="Videos del podcast y educativos: Diana enviará el enlace de Dropbox. Los videos se agregarán aquí cuando se reciban."
-            />
-          </Block>
+          </div>
           {/* Dec 10: Viviendo Sano videos (full width, below the Media block) */}
           <MediaVideos />
 
@@ -351,8 +342,8 @@ export default function ResourcesPage() {
             <h2 className={h2}>{t("Stay Connected", "Manténgase en contacto")}</h2>
             <p className="mt-4 leading-relaxed text-muted-foreground">
               {t(
-                "Follow us on Instagram and Facebook for office news, health education, and community updates.",
-                "Síganos en Instagram y Facebook para conocer las novedades de nuestra oficina, información de salud y actividades en la comunidad."
+                "Follow us on Instagram, Facebook, and TikTok for office news, health education, and community updates.",
+                "Síganos en Instagram, Facebook y TikTok para conocer las novedades de nuestra oficina, información de salud y actividades en la comunidad."
               )}
             </p>
             <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -371,6 +362,17 @@ export default function ResourcesPage() {
                 >
                   <Facebook className="mr-2 h-4 w-4" aria-hidden="true" />
                   Facebook
+                </a>
+              </Button>
+              <Button asChild variant="outline" className="min-h-11 border-brand-navy text-brand-navy hover:bg-brand-navy/5">
+                <a
+                  href={SITE.tiktok}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t("Paredes Medical on TikTok (opens in a new tab)", "Paredes Medical en TikTok (se abre en una pestaña nueva)")}
+                >
+                  <TikTokIcon className="mr-2 h-4 w-4" />
+                  TikTok
                 </a>
               </Button>
             </div>

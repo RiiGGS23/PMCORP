@@ -8,6 +8,7 @@ import { SectionImage } from "@/components/section-image"
 import { AESTHETICS_INSTAGRAM, AESTHETICS_BULLETS } from "@/components/medical-aesthetics"
 import { CherryWidgets } from "@/components/cherry-widgets"
 import { BeforeAfterGallery } from "@/components/before-after-gallery"
+import { StudioGallery } from "@/components/studio-gallery"
 
 // Standalone landing page for Paredes Medical Aesthetics. All wording is Diana's exact Dec 7
 // 2026 text (Spanish is our translation and needs her proofread). No prices, results, claims,
@@ -66,10 +67,15 @@ export function AestheticsLanding() {
       <section>
         <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-14 md:flex-row md:items-center md:gap-12 md:py-16">
           <div className="w-full md:w-5/12">
+            {/* Dec 11: real treatment-room photo (from Diana) replaces the iStock comp here, so no stock photo
+                repeats between this page and the Services page. */}
             <SectionImage
-              src="/images/stock/istock-comp-2117804006.webp"
-              alt={t("A consultation at an aesthetics office", "Una consulta en un consultorio de estética")}
-              stockComp
+              src="/images/aesthetics/studio-room-consult-1000.webp"
+              alt={t(
+                "A treatment room at Paredes Medical Aesthetics with a reclining treatment chair and a shelf of skin-care products",
+                "Una sala de tratamiento en Paredes Medical Aesthetics con una silla reclinable y un estante con productos para el cuidado de la piel"
+              )}
+              objectPosition="60% 55%"
             />
           </div>
           <div className="flex flex-1 flex-col gap-4">
@@ -98,6 +104,9 @@ export function AestheticsLanding() {
           </ul>
         </div>
       </section>
+
+      {/* Studio photos (Dec 11 2026): staff and treatment rooms only, no patients */}
+      <StudioGallery />
 
       {/* Before & After gallery (Dec 10 2026) */}
       <BeforeAfterGallery />
@@ -145,8 +154,8 @@ export function AestheticsLanding() {
         <p data-review-placeholder="true" className="rounded-lg border-2 border-dashed border-amber-500/70 bg-amber-50 p-3 text-sm text-amber-900">
           <span className="font-bold">{t("Pending (preview): ", "Pendiente (vista previa): ")}</span>
           {t(
-            "The stock image is an unlicensed iStock preview. The Spanish text is a translation that needs Diana's proofread.",
-            "La imagen es una muestra de iStock sin licencia. El texto en español es una traducción que Diana debe revisar."
+            "The Spanish text is a translation that needs Diana's proofread.",
+            "El texto en español es una traducción que Diana debe revisar."
           )}
         </p>
       </div>

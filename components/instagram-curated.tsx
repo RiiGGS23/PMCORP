@@ -1,10 +1,12 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
-import { Instagram, ExternalLink, Loader2, AlertCircle } from "lucide-react"
+import { Instagram, Facebook, ExternalLink, Loader2, AlertCircle } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 import { Button } from "@/components/ui/button"
 import { ReviewPlaceholder } from "@/components/review-placeholder"
+import { TikTokIcon } from "@/components/tiktok-icon"
+import { SITE } from "@/lib/site"
 import {
   INSTAGRAM_HANDLE,
   INSTAGRAM_PROFILE_URL,
@@ -132,9 +134,45 @@ export function InstagramCurated() {
         <div className="mb-8 flex flex-col items-center gap-3 text-center">
           <Instagram className="h-8 w-8 text-brand-red" aria-hidden="true" />
           <h2 id="instagram-heading" className="text-3xl font-bold text-brand-navy">
-            {t("Follow Us on Instagram", "Síganos en Instagram")}
+            {t("Follow Us", "Síguenos")}
           </h2>
           <p className="text-muted-foreground">{INSTAGRAM_HANDLE}</p>
+          {/* Dec 11 (Diana): Facebook and TikTok next to Instagram. */}
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Button asChild variant="outline" className="min-h-11 border-brand-red text-brand-red hover:bg-brand-red/5">
+              <a
+                href={INSTAGRAM_PROFILE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t("Paredes Medical on Instagram (opens in a new tab)", "Paredes Medical en Instagram (se abre en una pestaña nueva)")}
+              >
+                <Instagram className="mr-2 h-4 w-4" aria-hidden="true" />
+                Instagram
+              </a>
+            </Button>
+            <Button asChild variant="outline" className="min-h-11 border-brand-red text-brand-red hover:bg-brand-red/5">
+              <a
+                href={SITE.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t("Paredes Medical on Facebook (opens in a new tab)", "Paredes Medical en Facebook (se abre en una pestaña nueva)")}
+              >
+                <Facebook className="mr-2 h-4 w-4" aria-hidden="true" />
+                Facebook
+              </a>
+            </Button>
+            <Button asChild variant="outline" className="min-h-11 border-brand-red text-brand-red hover:bg-brand-red/5">
+              <a
+                href={SITE.tiktok}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t("Paredes Medical on TikTok (opens in a new tab)", "Paredes Medical en TikTok (se abre en una pestaña nueva)")}
+              >
+                <TikTokIcon className="mr-2 h-4 w-4" />
+                TikTok
+              </a>
+            </Button>
+          </div>
           {posts.length > 0 && (
             <p className="text-sm text-muted-foreground">
               {posts.length === 1
@@ -222,14 +260,6 @@ export function InstagramCurated() {
           </>
         )}
 
-        <div className="mt-8 text-center">
-          <Button asChild variant="outline" className="min-h-11 border-brand-red text-brand-red hover:bg-brand-red/5">
-            <a href={INSTAGRAM_PROFILE_URL} target="_blank" rel="noopener noreferrer">
-              <Instagram className="mr-2 h-4 w-4" aria-hidden="true" />
-              {t(`Follow ${INSTAGRAM_HANDLE} on Instagram`, `Siga a ${INSTAGRAM_HANDLE} en Instagram`)}
-            </a>
-          </Button>
-        </div>
       </div>
     </section>
   )

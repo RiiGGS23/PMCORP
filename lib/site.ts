@@ -16,6 +16,9 @@ export const SITE = {
   instagramHandle: "@paredesmedical",
   // Facebook page link from Gustavo, Dec 10 2026.
   facebook: "https://www.facebook.com/profile.php?id=61592304358131",
+  // TikTok account from Diana, Dec 11 2026.
+  tiktok: "https://www.tiktok.com/@paredesmedical",
+  tiktokHandle: "@paredesmedical",
   yelp: "https://yelp.to/k2DVUqmYws",
 } as const
 

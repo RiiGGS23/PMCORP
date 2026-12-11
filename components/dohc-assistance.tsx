@@ -2,24 +2,25 @@
 
 import { Phone, Headphones, ExternalLink, AlertTriangle } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
-import { DOHC } from "@/lib/site"
-import { ReviewPlaceholder } from "@/components/review-placeholder"
+import { SITE, DOHC } from "@/lib/site"
+import { DohcLogo } from "@/components/dohc-logo"
 
-// After-hours assistance block (Diana's markup: "24/7 Assistance", "Immediate Care",
-// "Out of Area"). Phone numbers and descriptions come only from DOHC's contact page.
-// Dec 10 (Gustavo sent the official DOHC logo): replaces the "DOHC logo" placeholder boxes.
-// Trimmed from dohc-logo.png, white made transparent, colors unchanged. 533x96 file (about 3x the display size).
-function DohcLogo() {
-  return (
-    <img
-      src="/images/dohc-logo.png"
-      alt="Desert Oasis Healthcare"
-      width={533}
-      height={96}
-      className="h-7 w-auto shrink-0"
-    />
-  )
-}
+// After-hours assistance block. Dec 11 2026 (Diana): new intro copy (NurseCom), 911 line directly under
+// the intro, DOHC Immediate Care hours on the Call Us First card, pending boxes removed.
+// Phone numbers and descriptions for the DOHC cards come only from DOHC's contact page.
+// Hours below are DOHC Immediate Care's (given by Diana), never Paredes Medical's.
+const DOHC_PRIVACY_NOTICE_URL =
+  "https://www.mydohc.com/app/files/public/6bca2619-ad75-478b-834e-7c5c021e6149/DOHC-Notice-Privacy-Practices_112519.pdf"
+
+const IMMEDIATE_CARE_HOURS = [
+  { en: "Sunday", es: "Domingo", hoursEn: "9:00 AM \u2013 7:00 PM", hoursEs: "9:00\u00a0a.\u00a0m. \u2013 7:00\u00a0p.\u00a0m." },
+  { en: "Monday", es: "Lunes", hoursEn: "8:00 AM \u2013 8:00 PM", hoursEs: "8:00\u00a0a.\u00a0m. \u2013 8:00\u00a0p.\u00a0m." },
+  { en: "Tuesday", es: "Martes", hoursEn: "8:00 AM \u2013 8:00 PM", hoursEs: "8:00\u00a0a.\u00a0m. \u2013 8:00\u00a0p.\u00a0m." },
+  { en: "Wednesday", es: "Miércoles", hoursEn: "8:00 AM \u2013 8:00 PM", hoursEs: "8:00\u00a0a.\u00a0m. \u2013 8:00\u00a0p.\u00a0m." },
+  { en: "Thursday", es: "Jueves", hoursEn: "8:00 AM \u2013 8:00 PM", hoursEs: "8:00\u00a0a.\u00a0m. \u2013 8:00\u00a0p.\u00a0m." },
+  { en: "Friday", es: "Viernes", hoursEn: "8:00 AM \u2013 8:00 PM", hoursEs: "8:00\u00a0a.\u00a0m. \u2013 8:00\u00a0p.\u00a0m." },
+  { en: "Saturday", es: "Sábado", hoursEn: "9:00 AM \u2013 7:00 PM", hoursEs: "9:00\u00a0a.\u00a0m. \u2013 7:00\u00a0p.\u00a0m." },
+]
 
 export function DohcAssistance({ id }: { id?: string }) {
   const { t } = useLanguage()
@@ -31,14 +32,35 @@ export function DohcAssistance({ id }: { id?: string }) {
             {t("When Our Office Is Closed", "Cuando nuestra oficina está cerrada")}
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
+            {t("Call our office at ", "Llame a nuestra oficina al ")}
+            <a
+              href={SITE.phoneHref}
+              className="font-bold text-brand-navy underline underline-offset-4 hover:text-brand-teal"
+            >
+              {SITE.phoneDisplay}
+            </a>
             {t(
-              "The phone lines below are operated by Desert Oasis Healthcare (DOHC), not by Paredes Medical Corporation. Our office is not open 24 hours.",
-              "Las siguientes líneas telefónicas son de Desert Oasis Healthcare (DOHC), no de Paredes Medical Corporation. Nuestra oficina no está abierta las 24 horas."
+              " for after-hours assistance, including evenings, weekends, and holidays. Our after-hours service is provided by NurseCom.",
+              " para recibir asistencia fuera del horario de atención, incluso por las noches, los fines de semana y los días festivos. Nuestro servicio fuera de horario es proporcionado por NurseCom."
+            )}
+          </p>
+          <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
+            {t(
+              "Desert Oasis Healthcare (DOHC) also offers the following services for its members.",
+              "Desert Oasis Healthcare (DOHC) también ofrece los siguientes servicios para sus miembros."
+            )}
+          </p>
+          {/* Dec 11 (Diana): 911 line sits right under the intro, before the DOHC phone numbers. */}
+          <p className="mt-5 flex items-center justify-center gap-2 text-center font-semibold text-brand-navy">
+            <AlertTriangle className="h-5 w-5 shrink-0 text-brand-red" aria-hidden="true" />
+            {t(
+              "If you are experiencing a medical emergency, call 911.",
+              "Si tiene una emergencia médica, llame al 911."
             )}
           </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2 md:items-start">
           <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-6 shadow-sm">
             {/* Dec 10: the redundant "DOHC" text label next to the logo was removed. */}
             <div className="flex justify-end">
@@ -86,10 +108,30 @@ export function DohcAssistance({ id }: { id?: string }) {
             </a>
             <p className="text-sm leading-relaxed text-muted-foreground">
               {t(
-                "Call the DOHC main line (\u201cCall Us First\u201d) to find out DOHC Immediate Care hours or locations.",
-                "Llame a la línea principal de DOHC (\u201cCall Us First\u201d) para conocer los horarios o las ubicaciones de atención inmediata (Immediate Care) de DOHC."
+                "Call the DOHC main line (\u201cCall Us First\u201d) to verify DOHC Immediate Care hours or locations.",
+                "Llame a la línea principal de DOHC (\u201cCall Us First\u201d) para verificar los horarios o las ubicaciones de atención inmediata (Immediate Care) de DOHC."
               )}
             </p>
+            {/* Dec 11 (Diana): DOHC Immediate Care hours. These are DOHC's hours, not Paredes Medical's. */}
+            <div className="rounded-lg border border-border bg-secondary p-4">
+              <h4 className="text-sm font-bold uppercase tracking-wide text-brand-navy">
+                {t("DOHC Immediate Care Hours of Operation", "Horario de atención de DOHC Immediate Care")}
+              </h4>
+              <dl className="mt-2 divide-y divide-border text-sm">
+                {IMMEDIATE_CARE_HOURS.map((d) => (
+                  <div key={d.en} className="flex items-baseline justify-between gap-4 py-1.5">
+                    <dt className="font-semibold text-brand-navy">{t(d.en, d.es)}</dt>
+                    <dd className="text-right text-muted-foreground">{t(d.hoursEn, d.hoursEs)}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-2 text-xs italic text-muted-foreground">
+                {t(
+                  "These are DOHC Immediate Care hours, not the hours of our office.",
+                  "Este es el horario de DOHC Immediate Care, no el horario de nuestra oficina."
+                )}
+              </p>
+            </div>
             <a
               href={DOHC.contactUrl}
               target="_blank"
@@ -102,38 +144,17 @@ export function DohcAssistance({ id }: { id?: string }) {
           </div>
         </div>
 
-        <ReviewPlaceholder
-          className="mt-6"
-          en="Out of Area: instructions and wording are pending from Diana."
-          es="Fuera del área: las instrucciones y el texto están pendientes de Diana."
-        />
-
         <p className="mt-6 text-center text-sm text-muted-foreground">
-          {t("Read ", "Lea el ")}
           <a
-            href="https://www.mydohc.com/about/privacy-policy/"
+            href={DOHC_PRIVACY_NOTICE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-semibold text-brand-navy underline underline-offset-4 hover:text-brand-teal"
+            className="inline-flex min-h-11 items-center gap-1 font-semibold text-brand-navy underline underline-offset-4 hover:text-brand-teal"
           >
-            {t("Desert Oasis Healthcare's Notice of Privacy Practices", "Aviso de prácticas de privacidad de Desert Oasis Healthcare")}
+            {t("Read our Notice of Privacy Practices", "Lea nuestro Aviso de Prácticas de Privacidad")}
             <ExternalLink className="h-4 w-4" aria-hidden="true" />
-            <span className="sr-only">{t("(DOHC website, opens in a new tab)", "(sitio web de DOHC, se abre en una pestaña nueva)")}</span>
+            <span className="sr-only">{t("(PDF, opens in a new tab)", "(PDF, se abre en una pestaña nueva)")}</span>
           </a>
-          .
-        </p>
-        <ReviewPlaceholder
-          className="mt-4"
-          en="Special wording for this section is coming from Diana."
-          es="Diana enviará un texto especial para esta sección."
-        />
-
-        <p className="mt-6 flex items-center justify-center gap-2 text-center font-semibold text-brand-navy">
-          <AlertTriangle className="h-5 w-5 shrink-0 text-brand-red" aria-hidden="true" />
-          {t(
-            "If you are experiencing a medical emergency, call 911.",
-            "Si tiene una emergencia médica, llame al 911."
-          )}
         </p>
       </div>
     </section>

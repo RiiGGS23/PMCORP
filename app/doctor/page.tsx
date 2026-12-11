@@ -31,16 +31,19 @@ export default function DoctorPage() {
       {/* Doctor Profile */}
       <section className="bg-background">
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-10 px-4 py-16 md:flex-row md:py-20">
-          {/* Dec 10 (Diana): the Doctor-with-patient photo (brown/orange wall) replaces the portrait here;
-              it was the first photo in the homepage Meet Dr. Paredes section and is no longer used there. */}
+          {/* Dec 11 (Diana): Dr. Paredes alone against the brown wood wall replaces the exam-room photo that
+              showed a patient. 1290x1593 source, WebP 1000px wide, color-managed to sRGB, EXIF stripped. */}
           <div className="relative aspect-[3/4] w-full max-w-sm overflow-hidden rounded-xl shadow-lg">
             <Image
-              src="/images/dr-paredes-with-patient-1000.webp"
-              alt={t("Dr. Gustavo Paredes with a patient", "El Dr. Gustavo Paredes con un paciente")}
+              src="/images/dr-paredes-brown-wall-1000.webp"
+              alt={t(
+                "Dr. Gustavo Paredes in his white coat with a stethoscope, standing with his arms crossed",
+                "El Dr. Gustavo Paredes con su bata blanca y estetoscopio, de pie con los brazos cruzados"
+              )}
               fill
               sizes="(min-width: 768px) 384px, 100vw"
               className="object-cover"
-              style={{ objectPosition: "center 20%" }}
+              style={{ objectPosition: "center 25%" }}
             />
           </div>
           <div className="flex flex-1 flex-col gap-5">

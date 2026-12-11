@@ -18,7 +18,12 @@ type TeamMember = { name: string; titleEn?: string; titleEs?: string; photo?: st
 const TEAM: TeamMember[] = [
   { name: "Stephanie Montalvo", titleEn: "FNP-C, Nurse Practitioner", titleEs: "FNP-C, Enfermera practicante" },
   { name: "Diana Paredes" },
-  { name: "Idalia Corral", titleEn: "Office Manager", titleEs: "Gerente de oficina" },
+  {
+    name: "Idalia Corral",
+    titleEn: "Office Manager",
+    titleEs: "Gerente de oficina",
+    photo: "/images/staff/staff-idalia-corral-600.webp",
+  },
   {
     name: "Diana Fuentes",
     titleEn: "Scheduler/Receptionist",
@@ -180,8 +185,8 @@ export default function AboutPage() {
           </p>
           <ReviewPlaceholder
             className="mt-6"
-            en="Still pending: photos for Stephanie Montalvo and Idalia Corral, and titles for Diana Paredes and Cecilia García."
-            es="Pendiente: fotos de Stephanie Montalvo e Idalia Corral, y los cargos de Diana Paredes y Cecilia García."
+            en="Still pending: a photo for Stephanie Montalvo, and titles for Diana Paredes and Cecilia García."
+            es="Pendiente: una foto de Stephanie Montalvo, y los cargos de Diana Paredes y Cecilia García."
           />
           {/* Dec 10 (Diana: "add team pic"): team photo supplied by Diana, Dec 10. Natural aspect (2933x2292),
               no crop, so everyone stays in frame at every width. webp 800/1400/2000, EXIF stripped. */}

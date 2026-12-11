@@ -42,14 +42,15 @@ export function MedicalAesthetics() {
       <div className="flex flex-1 flex-col gap-4">
         <Link
           href="/aesthetics"
-          className="inline-block w-24 self-start rounded-lg bg-white p-1.5 shadow-sm sm:w-28"
+          className="inline-block w-48 self-start rounded-xl bg-white p-2 shadow-sm sm:w-56"
           aria-label={t("Paredes Medical Aesthetics", "Paredes Medical Aesthetics")}
         >
           <Image
-            src="/images/aesthetics/pma-logo-480.webp"
+            src="/images/aesthetics/pma-logo-800.webp"
             alt="Paredes Medical Aesthetics"
-            width={480}
-            height={496}
+            width={800}
+            height={826}
+            sizes="(min-width: 640px) 224px, 192px"
             className="h-auto w-full"
           />
         </Link>

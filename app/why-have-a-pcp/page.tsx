@@ -113,7 +113,8 @@ export default function WhyHaveAPcpPage() {
             </p>
           </div>
             </div>
-            <div className="w-full md:w-5/12">
+            {/* Dec 11 (Diana): on phones the photo sits above the "Why Come In When You Feel Well?" heading. */}
+            <div className="order-first w-full md:order-none md:w-5/12">
               <SectionImage
                 src="/images/stock/istock-comp-517234226.webp"
                 stockComp
