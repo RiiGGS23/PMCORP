@@ -7,6 +7,7 @@ import { SITE } from "@/lib/site"
 import { SectionImage } from "@/components/section-image"
 import { AESTHETICS_INSTAGRAM, AESTHETICS_BULLETS } from "@/components/medical-aesthetics"
 import { CherryWidgets } from "@/components/cherry-widgets"
+import { BeforeAfterGallery } from "@/components/before-after-gallery"
 
 // Standalone landing page for Paredes Medical Aesthetics. All wording is Diana's exact Dec 7
 // 2026 text (Spanish is our translation and needs her proofread). No prices, results, claims,
@@ -97,6 +98,9 @@ export function AestheticsLanding() {
           </ul>
         </div>
       </section>
+
+      {/* Before & After gallery (Dec 10 2026) */}
+      <BeforeAfterGallery />
 
       {/* Payment plans with Cherry (Dec 8 2026, Gustavo: "build it into the preview"). Aesthetics only. */}
       <section id="cherry-financing" className="scroll-mt-24" aria-labelledby="cherry-financing-title">
