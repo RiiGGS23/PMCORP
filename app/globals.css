@@ -103,3 +103,35 @@
 html {
   scroll-behavior: smooth;
 }
+
+/* Paredes Medical Aesthetics landing page only (/aesthetics). The rest of the site keeps the
+   medical palette. Colors sampled from the PMA logo (/workspace/paredes/aesthetics/pma-logo.png):
+   rose #E02152, coral #F87F91, peach #FDB9AF. Deeper/lighter shades below are derived from the
+   logo rose/peach only to meet WCAG AA text contrast. */
+.aesthetics-theme {
+  --pma-rose: #E02152; /* logo: main rose (white text on it = 4.66:1) */
+  --pma-coral: #F87F91; /* logo: coral, decorative only */
+  --pma-peach: #FDB9AF; /* logo: peach, decorative / band behind dark text */
+  --pma-rose-deep: #A3123A; /* derived: darker logo rose for text, links, dark bands */
+  --pma-ink: #5A1228; /* derived: darkest logo rose for body text */
+  --pma-blush: #FFF5F3; /* derived: very light peach, page background */
+  --pma-blush-2: #FFE4DF; /* derived: light peach, alternate sections */
+}
+
+/* Community, Events & Friends photo reel (About) */
+@keyframes photo-reel-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.photo-reel-track {
+  animation: photo-reel-scroll 90s linear infinite;
+  will-change: transform;
+}
+.photo-reel:hover .photo-reel-track,
+.photo-reel:focus-within .photo-reel-track,
+.photo-reel[data-paused="true"] .photo-reel-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-reel-track { animation: none; }
+}

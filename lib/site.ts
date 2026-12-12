@@ -14,5 +14,23 @@ export const SITE = {
     "https://www.google.com/maps?q=49201+Grapefruit+Blvd+Suite+3,+Coachella,+CA+92236&output=embed",
   instagram: "https://www.instagram.com/paredesmedical",
   instagramHandle: "@paredesmedical",
+  // Facebook page link from Gustavo, Dec 10 2026.
+  facebook: "https://www.facebook.com/profile.php?id=61592304358131",
+  // TikTok account from Diana, Dec 11 2026.
+  tiktok: "https://www.tiktok.com/@paredesmedical",
+  tiktokHandle: "@paredesmedical",
   yelp: "https://yelp.to/k2DVUqmYws",
+} as const
+
+// Desert Oasis Healthcare (DOHC) lines. These are DOHC's numbers, NOT Paredes Medical
+// Corporation's office line, and the clinic itself is not open 24/7.
+// Source (supplied by Diana via Overseer, Nov 8 2026): https://www.mydohc.com/contact/
+// plus DOHC screenshots of the "24/7 Patient Helpline" and "Main Line: Call Us First" cards.
+export const DOHC = {
+  name: "Desert Oasis Healthcare (DOHC)",
+  contactUrl: "https://www.mydohc.com/contact/",
+  helplineDisplay: "760-969-6555",
+  helplineHref: "tel:+17609696555",
+  mainLineDisplay: "760-325-DOHC (3642)",
+  mainLineHref: "tel:+17603253642",
 } as const
