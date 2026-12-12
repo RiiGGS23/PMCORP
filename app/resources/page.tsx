@@ -173,9 +173,6 @@ export default function ResourcesPage() {
                 "Si tiene preguntas sobre un resultado o una referencia pendiente, llame a nuestra oficina. Indíquenos cuándo y dónde se realizó el estudio o a qué especialista fue referido para que podamos ayudarle."
               )}
             </p>
-            <p data-review-placeholder="true" className="mt-3 text-sm italic text-muted-foreground">
-              {t("One more sentence is coming for this section.", "Pronto se agregará una oración más a esta sección.")}
-            </p>
 
             {/* Dec 10 (Diana): DOHC's ANGELA flyer. DOHC's own material, shown as provided. The
                 sample patient and doctor on the flyer (Robert, Dr. Neil Armstrong, 555 number)

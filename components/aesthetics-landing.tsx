@@ -150,15 +150,6 @@ export function AestheticsLanding() {
         </div>
       </section>
 
-      <div className="mx-auto w-full max-w-6xl px-4 py-6">
-        <p data-review-placeholder="true" className="rounded-lg border-2 border-dashed border-amber-500/70 bg-amber-50 p-3 text-sm text-amber-900">
-          <span className="font-bold">{t("Pending (preview): ", "Pendiente (vista previa): ")}</span>
-          {t(
-            "The Spanish text is a translation that needs Diana's proofread.",
-            "El texto en español es una traducción que Diana debe revisar."
-          )}
-        </p>
-      </div>
     </div>
   )
 }

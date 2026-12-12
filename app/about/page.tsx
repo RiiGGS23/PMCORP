@@ -6,7 +6,6 @@ import { BioVideo } from "@/components/bio-video"
 import { useLanguage } from "@/lib/language-context"
 import { SITE } from "@/lib/site"
 import { Button } from "@/components/ui/button"
-import { ReviewPlaceholder } from "@/components/review-placeholder"
 import { SectionImage } from "@/components/section-image"
 import { PhotoReel } from "@/components/photo-reel"
 
@@ -14,7 +13,7 @@ import { PhotoReel } from "@/components/photo-reel"
 // with her markup applied (Corporation, no "A.", English/Spanish line struck).
 // Per the Nov 7 relayed decision, About shows only the doctor bio; staff appear as photos.
 // Dec 7 2026 (Diana's emails): team names, titles, photos and display order. Titles not given
-// (Diana Paredes) stay pending; people without photos get a neutral placeholder.
+// are left blank.
 type TeamMember = { name: string; titleEn?: string; titleEs?: string; photo?: string }
 const TEAM: TeamMember[] = [
   {
@@ -23,7 +22,12 @@ const TEAM: TeamMember[] = [
     titleEs: "FNP-C, Enfermera practicante",
     photo: "/images/staff/staff-stephanie-montalvo-600.webp",
   },
-  { name: "Diana Paredes" },
+  {
+    name: "Diana Paredes",
+    titleEn: "Administrator",
+    titleEs: "Administradora",
+    photo: "/images/staff/staff-diana-paredes-600.webp",
+  },
   {
     name: "Idalia Corral",
     titleEn: "Office Manager",
@@ -191,11 +195,6 @@ export default function AboutPage() {
               "Desde su primera llamada hasta el final de su visita, nuestro equipo está aquí para darle la bienvenida, responder sus preguntas y ayudar a coordinar su atención."
             )}
           </p>
-          <ReviewPlaceholder
-            className="mt-6"
-            en="Still pending: a title for Diana Paredes."
-            es="Pendiente: el cargo de Diana Paredes."
-          />
           {/* Dec 10 (Diana: "add team pic"): team photo supplied by Diana, Dec 10. Natural aspect (2933x2292),
               no crop, so everyone stays in frame at every width. webp 800/1400/2000, EXIF stripped. */}
           <div className="mt-6 overflow-hidden rounded-xl shadow-sm">
@@ -229,13 +228,7 @@ export default function AboutPage() {
                 )}
                 <div>
                   <p className="font-bold leading-tight text-brand-navy">{m.name}</p>
-                  {m.titleEn ? (
-                    <p className="text-sm text-muted-foreground">{t(m.titleEn, m.titleEs ?? m.titleEn)}</p>
-                  ) : (
-                    <p data-review-placeholder="true" className="text-xs font-semibold text-amber-800">
-                      {t("Title pending", "Cargo pendiente")}
-                    </p>
-                  )}
+                  {m.titleEn && <p className="text-sm text-muted-foreground">{t(m.titleEn, m.titleEs ?? m.titleEn)}</p>}
                 </div>
               </li>
             ))}
