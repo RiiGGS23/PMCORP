@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { Phone, Instagram, Sparkles } from "lucide-react"
+import { Phone, Instagram, Sparkles, ExternalLink } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 import { SITE } from "@/lib/site"
 import { SectionImage } from "@/components/section-image"
@@ -102,6 +102,30 @@ export function AestheticsLanding() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* Shop skincare: Circadia online shop (Dec 14 2026). Placed after Services and before Cherry financing. */}
+      <section id="shop-skincare" className="scroll-mt-24" aria-labelledby="shop-skincare-title">
+        <div className="mx-auto max-w-6xl px-4 py-12 md:py-14">
+          <div className="flex flex-col gap-5 rounded-xl border-2 border-[var(--pma-peach)] bg-white p-6 sm:flex-row sm:items-center sm:justify-between md:p-8">
+            <div>
+              <h2 id="shop-skincare-title" className="text-3xl font-bold text-[var(--pma-rose-deep)]">
+                {t("Shop Skincare", "Compre productos para el cuidado de la piel")}
+              </h2>
+              <p className="mt-2 text-lg leading-relaxed">
+                {t(
+                  "Shop Circadia professional skincare products online.",
+                  "Compre en línea productos profesionales para el cuidado de la piel de Circadia."
+                )}
+              </p>
+            </div>
+            <a href={SITE.circadiaShop} target="_blank" rel="noopener noreferrer" className={`${callBtn} shrink-0 gap-2`}>
+              {t("Visit our Circadia shop", "Visite nuestra tienda Circadia")}
+              <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              <span className="sr-only">{t("(opens in a new tab)", "(se abre en una pestaña nueva)")}</span>
+            </a>
+          </div>
         </div>
       </section>
 
