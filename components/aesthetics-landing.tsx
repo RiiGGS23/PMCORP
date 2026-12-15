@@ -135,6 +135,30 @@ export function AestheticsLanding() {
       {/* Before & After gallery (Dec 10 2026) */}
       <BeforeAfterGallery />
 
+      {/* Book online through Cherry (Dec 15 2026): outbound link only, no forms. Placed just before Cherry financing. */}
+      <section id="book-online" className="scroll-mt-24" aria-labelledby="book-online-title">
+        <div className="mx-auto max-w-6xl px-4 pt-12 md:pt-14">
+          <div className="flex flex-col gap-5 rounded-xl border-2 border-[var(--pma-peach)] bg-white p-6 sm:flex-row sm:items-center sm:justify-between md:p-8">
+            <div>
+              <h2 id="book-online-title" className="text-3xl font-bold text-[var(--pma-rose-deep)]">
+                {t("Book Online", "Reserve en línea")}
+              </h2>
+              <p className="mt-2 text-lg leading-relaxed">
+                {t(
+                  "Book an aesthetics appointment online through Cherry.",
+                  "Reserve una cita de estética en línea a través de Cherry."
+                )}
+              </p>
+            </div>
+            <a href={SITE.cherryBooking} target="_blank" rel="noopener noreferrer" className={`${callBtn} shrink-0 gap-2`}>
+              {t("Book now", "Reserve ahora")}
+              <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              <span className="sr-only">{t("(Cherry booking, opens in a new tab)", "(reservas de Cherry, se abre en una pestaña nueva)")}</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* Payment plans with Cherry (Dec 8 2026, Gustavo: "build it into the preview"). Aesthetics only. */}
       <section id="cherry-financing" className="scroll-mt-24" aria-labelledby="cherry-financing-title">
         <div className="mx-auto max-w-6xl px-4 py-14 md:py-16">
