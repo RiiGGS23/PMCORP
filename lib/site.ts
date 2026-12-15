@@ -20,6 +20,10 @@ export const SITE = {
   tiktok: "https://www.tiktok.com/@paredesmedical",
   tiktokHandle: "@paredesmedical",
   yelp: "https://yelp.to/k2DVUqmYws",
+  // Circadia retailer shop for Paredes Medical Aesthetics skincare (Dec 14 2026).
+  circadiaShop: "https://www.circadiaretailer.com/dealer/884547",
+  // Cherry online booking page for Paredes Medical Aesthetics (Dec 15 2026).
+  cherryBooking: "https://bookings.withcherry.com/paredes-medical-corporation",
 } as const
 
 // Desert Oasis Healthcare (DOHC) lines. These are DOHC's numbers, NOT Paredes Medical
